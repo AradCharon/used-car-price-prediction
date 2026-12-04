@@ -30,3 +30,5 @@ outputs/preprocessed/
 
 # Logs
 *.log
+# Trained models
+models/
