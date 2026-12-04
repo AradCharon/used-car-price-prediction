@@ -1,0 +1,388 @@
+model,feature,importance
+Decision Tree,vehicle_age,0.21726908122722444
+Decision Tree,km_driven,0.0027978049283342633
+Decision Tree,km_driven_log,0.0037246772602489565
+Decision Tree,km_per_year,0.0028206075667898565
+Decision Tree,mileage,0.008668846193323927
+Decision Tree,engine,0.03428781653843718
+Decision Tree,max_power,0.6808497487150976
+Decision Tree,power_per_engine,0.012655749247426077
+Decision Tree,seats,0.0005703007367694126
+Decision Tree,brand_Audi,0.0
+Decision Tree,brand_BMW,8.641885674337809e-05
+Decision Tree,brand_Datsun,0.0
+Decision Tree,brand_Ford,1.8888373897036128e-05
+Decision Tree,brand_Honda,4.215425849954862e-05
+Decision Tree,brand_Hyundai,0.00021462643733706903
+Decision Tree,brand_Jaguar,0.0
+Decision Tree,brand_Jeep,0.0
+Decision Tree,brand_Kia,0.0
+Decision Tree,brand_Land Rover,0.0
+Decision Tree,brand_MG,0.0
+Decision Tree,brand_Mahindra,8.063740113919375e-06
+Decision Tree,brand_Maruti,0.00021730597023284268
+Decision Tree,brand_Mercedes-Benz,0.0
+Decision Tree,brand_Mini,0.0
+Decision Tree,brand_Nissan,0.0
+Decision Tree,brand_Porsche,0.0
+Decision Tree,brand_Renault,3.20119281990278e-05
+Decision Tree,brand_Skoda,0.0
+Decision Tree,brand_Tata,7.651380946510549e-05
+Decision Tree,brand_Toyota,0.0
+Decision Tree,brand_Volkswagen,0.0005816331413579784
+Decision Tree,brand_Volvo,0.0
+Decision Tree,brand_infrequent_sklearn,0.0
+Decision Tree,car_name_Audi A4,0.0
+Decision Tree,car_name_Audi A6,0.0
+Decision Tree,car_name_Audi Q7,0.0
+Decision Tree,car_name_BMW 3,0.0
+Decision Tree,car_name_BMW 5,0.0
+Decision Tree,car_name_BMW 6,0.0
+Decision Tree,car_name_BMW 7,0.0
+Decision Tree,car_name_BMW X1,0.0
+Decision Tree,car_name_BMW X3,0.0
+Decision Tree,car_name_BMW X5,0.0
+Decision Tree,car_name_Datsun GO,0.0
+Decision Tree,car_name_Datsun RediGO,0.0001263386076052221
+Decision Tree,car_name_Ford Aspire,6.949661026303665e-05
+Decision Tree,car_name_Ford Ecosport,2.2294382078022026e-05
+Decision Tree,car_name_Ford Endeavour,0.0
+Decision Tree,car_name_Ford Figo,0.000437284154160714
+Decision Tree,car_name_Ford Freestyle,0.0
+Decision Tree,car_name_Honda Amaze,0.00168033763077603
+Decision Tree,car_name_Honda CR-V,0.0
+Decision Tree,car_name_Honda City,0.0
+Decision Tree,car_name_Honda Civic,0.0
+Decision Tree,car_name_Honda Jazz,0.00046769394247777555
+Decision Tree,car_name_Honda WR-V,2.585009734914352e-06
+Decision Tree,car_name_Hyundai Creta,0.0002981062156194832
+Decision Tree,car_name_Hyundai Elantra,0.00018332579890840007
+Decision Tree,car_name_Hyundai Grand,0.0007436152745308738
+Decision Tree,car_name_Hyundai Santro,0.0
+Decision Tree,car_name_Hyundai Venue,0.0
+Decision Tree,car_name_Hyundai Verna,0.0008796467033437566
+Decision Tree,car_name_Hyundai i10,0.0011908191189919349
+Decision Tree,car_name_Hyundai i20,0.00043518828826164907
+Decision Tree,car_name_Jaguar XF,0.0
+Decision Tree,car_name_Jeep Compass,0.0
+Decision Tree,car_name_Kia Seltos,0.0
+Decision Tree,car_name_Land Rover Rover,0.0
+Decision Tree,car_name_MG Hector,3.8258239151097084e-05
+Decision Tree,car_name_Mahindra Bolero,0.0
+Decision Tree,car_name_Mahindra KUV,0.0
+Decision Tree,car_name_Mahindra KUV100,0.0
+Decision Tree,car_name_Mahindra Marazzo,0.0
+Decision Tree,car_name_Mahindra Scorpio,0.00017691809397744616
+Decision Tree,car_name_Mahindra Thar,0.0
+Decision Tree,car_name_Mahindra XUV300,0.0
+Decision Tree,car_name_Mahindra XUV500,0.0
+Decision Tree,car_name_Maruti Alto,0.0017547731089657354
+Decision Tree,car_name_Maruti Baleno,0.0004216847823285244
+Decision Tree,car_name_Maruti Celerio,0.00029282426496618865
+Decision Tree,car_name_Maruti Ciaz,3.1031052241070236e-05
+Decision Tree,car_name_Maruti Dzire VXI,0.0
+Decision Tree,car_name_Maruti Eeco,0.0
+Decision Tree,car_name_Maruti Ertiga,0.00022551299647667258
+Decision Tree,car_name_Maruti Ignis,0.0003287939423483758
+Decision Tree,car_name_Maruti S-Presso,0.0
+Decision Tree,car_name_Maruti Swift,0.00031661917991341075
+Decision Tree,car_name_Maruti Swift Dzire,8.34202837569503e-05
+Decision Tree,car_name_Maruti Vitara,6.483742190232706e-05
+Decision Tree,car_name_Maruti Wagon R,0.00042248415359713944
+Decision Tree,car_name_Mercedes-Benz C-Class,8.575857438264099e-05
+Decision Tree,car_name_Mercedes-Benz E-Class,0.0
+Decision Tree,car_name_Mercedes-Benz GL-Class,0.0
+Decision Tree,car_name_Mercedes-Benz GLS,0.0
+Decision Tree,car_name_Mercedes-Benz S-Class,0.0
+Decision Tree,car_name_Mini Cooper,0.0
+Decision Tree,car_name_Porsche Cayenne,0.0
+Decision Tree,car_name_Renault Duster,0.0
+Decision Tree,car_name_Renault KWID,0.0
+Decision Tree,car_name_Renault Triber,0.00018949473159586834
+Decision Tree,car_name_Skoda Octavia,0.0
+Decision Tree,car_name_Skoda Rapid,0.0006259101652365
+Decision Tree,car_name_Skoda Superb,0.0
+Decision Tree,car_name_Tata Harrier,0.0
+Decision Tree,car_name_Tata Hexa,0.0
+Decision Tree,car_name_Tata Nexon,0.0
+Decision Tree,car_name_Tata Safari,0.0003867063916378171
+Decision Tree,car_name_Tata Tiago,3.10474674793495e-05
+Decision Tree,car_name_Tata Tigor,0.0001648033084663495
+Decision Tree,car_name_Toyota Camry,0.0
+Decision Tree,car_name_Toyota Fortuner,0.003995167675999674
+Decision Tree,car_name_Toyota Innova,0.0
+Decision Tree,car_name_Toyota Yaris,0.0
+Decision Tree,car_name_Volkswagen Polo,0.0
+Decision Tree,car_name_Volkswagen Vento,0.0
+Decision Tree,car_name_infrequent_sklearn,0.0
+Decision Tree,seller_type_Dealer,0.0013238170169200167
+Decision Tree,seller_type_Individual,0.00121278714384904
+Decision Tree,seller_type_Trustmark Dealer,0.0
+Decision Tree,fuel_type_CNG,9.43954978842979e-06
+Decision Tree,fuel_type_Diesel,0.0012392084793478727
+Decision Tree,fuel_type_LPG,0.0
+Decision Tree,fuel_type_Petrol,0.00016090240528404025
+Decision Tree,fuel_type_infrequent_sklearn,0.0
+Decision Tree,transmission_type_Automatic,0.0023983144170539334
+Decision Tree,transmission_type_Manual,0.0005442459640853294
+Decision Tree,brand_tier_economy,0.005069428783202828
+Decision Tree,brand_tier_luxury,0.006160289245891056
+Decision Tree,brand_tier_premium,0.0007865404939047492
+Random Forest,vehicle_age,0.18342516613379226
+Random Forest,km_driven,0.023731018833341215
+Random Forest,km_driven_log,0.022172445850471404
+Random Forest,km_per_year,0.016158890895199673
+Random Forest,mileage,0.020594956605951283
+Random Forest,engine,0.17243216532327338
+Random Forest,max_power,0.2942400192182801
+Random Forest,power_per_engine,0.06678113680917268
+Random Forest,seats,0.008354905743623128
+Random Forest,brand_Audi,0.0003139347799386785
+Random Forest,brand_BMW,0.00014242211060996911
+Random Forest,brand_Datsun,0.0004648014818409347
+Random Forest,brand_Ford,0.0008050009075730096
+Random Forest,brand_Honda,0.0006080939831905874
+Random Forest,brand_Hyundai,0.0007486411924894096
+Random Forest,brand_Jaguar,0.00012279499377369606
+Random Forest,brand_Jeep,6.363092552356714e-05
+Random Forest,brand_Kia,0.00023029685013554644
+Random Forest,brand_Land Rover,0.0004043280297910597
+Random Forest,brand_MG,2.3149547032470416e-05
+Random Forest,brand_Mahindra,0.0017769690090513332
+Random Forest,brand_Maruti,0.0010221270419094916
+Random Forest,brand_Mercedes-Benz,0.0007278211098141384
+Random Forest,brand_Mini,4.3704016521012145e-05
+Random Forest,brand_Nissan,7.477321369971648e-06
+Random Forest,brand_Porsche,0.0001377580257615445
+Random Forest,brand_Renault,0.0001998888598301625
+Random Forest,brand_Skoda,0.000711419459762604
+Random Forest,brand_Tata,0.0008565153222483778
+Random Forest,brand_Toyota,0.004281174094718659
+Random Forest,brand_Volkswagen,0.00032268130310136823
+Random Forest,brand_Volvo,2.5237284390829607e-05
+Random Forest,brand_infrequent_sklearn,0.00021555446951040632
+Random Forest,car_name_Audi A4,0.00022070526821155713
+Random Forest,car_name_Audi A6,7.144461059512416e-05
+Random Forest,car_name_Audi Q7,1.5259455313741704e-05
+Random Forest,car_name_BMW 3,0.00031507630783184673
+Random Forest,car_name_BMW 5,0.0001606152221295007
+Random Forest,car_name_BMW 6,1.3909117733276851e-05
+Random Forest,car_name_BMW 7,5.9363735544767164e-05
+Random Forest,car_name_BMW X1,0.00012253766243068592
+Random Forest,car_name_BMW X3,7.612679461301632e-05
+Random Forest,car_name_BMW X5,2.5817685044116902e-05
+Random Forest,car_name_Datsun GO,0.0001383947372835759
+Random Forest,car_name_Datsun RediGO,0.00020482549902154585
+Random Forest,car_name_Ford Aspire,7.728281451801889e-05
+Random Forest,car_name_Ford Ecosport,0.00021207745151298162
+Random Forest,car_name_Ford Endeavour,0.00011137174903220895
+Random Forest,car_name_Ford Figo,0.0013412007574150752
+Random Forest,car_name_Ford Freestyle,2.6775828395497707e-05
+Random Forest,car_name_Honda Amaze,0.0009426036241705939
+Random Forest,car_name_Honda CR-V,2.571335116628377e-05
+Random Forest,car_name_Honda City,0.0008574109584000139
+Random Forest,car_name_Honda Civic,0.0002099250210662427
+Random Forest,car_name_Honda Jazz,0.0001710159852273982
+Random Forest,car_name_Honda WR-V,7.034497522768276e-05
+Random Forest,car_name_Hyundai Creta,0.002853703760685616
+Random Forest,car_name_Hyundai Elantra,0.00023314662020881242
+Random Forest,car_name_Hyundai Grand,0.0006798096871571131
+Random Forest,car_name_Hyundai Santro,0.00020853381791952644
+Random Forest,car_name_Hyundai Venue,0.000348910808574455
+Random Forest,car_name_Hyundai Verna,0.0004259153863729175
+Random Forest,car_name_Hyundai i10,0.0019973831168015876
+Random Forest,car_name_Hyundai i20,0.0006364558040143607
+Random Forest,car_name_Jaguar XF,7.791527576832346e-05
+Random Forest,car_name_Jeep Compass,2.0795998482632133e-05
+Random Forest,car_name_Kia Seltos,0.0002096292516883782
+Random Forest,car_name_Land Rover Rover,0.0003806075870930402
+Random Forest,car_name_MG Hector,1.8215470306578398e-05
+Random Forest,car_name_Mahindra Bolero,0.0007794605156847064
+Random Forest,car_name_Mahindra KUV,0.00011551196564789818
+Random Forest,car_name_Mahindra KUV100,1.3518213749993557e-05
+Random Forest,car_name_Mahindra Marazzo,2.0471872515729315e-05
+Random Forest,car_name_Mahindra Scorpio,0.00038713740292941603
+Random Forest,car_name_Mahindra Thar,3.997350460066335e-05
+Random Forest,car_name_Mahindra XUV300,2.0460624405233824e-05
+Random Forest,car_name_Mahindra XUV500,0.0008378265042660228
+Random Forest,car_name_Maruti Alto,0.01102606895711941
+Random Forest,car_name_Maruti Baleno,0.00047128643064828495
+Random Forest,car_name_Maruti Celerio,0.0003428503095592996
+Random Forest,car_name_Maruti Ciaz,0.00018214267135518332
+Random Forest,car_name_Maruti Dzire VXI,1.4484179993367962e-05
+Random Forest,car_name_Maruti Eeco,0.0001345029404919552
+Random Forest,car_name_Maruti Ertiga,0.0003947268857077048
+Random Forest,car_name_Maruti Ignis,0.00012824703315205018
+Random Forest,car_name_Maruti S-Presso,3.6121965888335484e-06
+Random Forest,car_name_Maruti Swift,0.00040496741998654673
+Random Forest,car_name_Maruti Swift Dzire,0.000504414294891235
+Random Forest,car_name_Maruti Vitara,0.00014545930490270697
+Random Forest,car_name_Maruti Wagon R,0.0011322678266233934
+Random Forest,car_name_Mercedes-Benz C-Class,0.00015637584514486492
+Random Forest,car_name_Mercedes-Benz E-Class,0.00021723792444092188
+Random Forest,car_name_Mercedes-Benz GL-Class,0.00014414495040289117
+Random Forest,car_name_Mercedes-Benz GLS,5.2427419590428094e-05
+Random Forest,car_name_Mercedes-Benz S-Class,7.541127702727193e-05
+Random Forest,car_name_Mini Cooper,7.386049451297644e-05
+Random Forest,car_name_Porsche Cayenne,9.648920921013887e-05
+Random Forest,car_name_Renault Duster,6.900778659216194e-05
+Random Forest,car_name_Renault KWID,0.00038274752177172165
+Random Forest,car_name_Renault Triber,4.744819690374865e-05
+Random Forest,car_name_Skoda Octavia,7.810134643972996e-05
+Random Forest,car_name_Skoda Rapid,7.133086027158618e-05
+Random Forest,car_name_Skoda Superb,0.0006923500221752528
+Random Forest,car_name_Tata Harrier,0.00010732501143617871
+Random Forest,car_name_Tata Hexa,3.994019729552435e-05
+Random Forest,car_name_Tata Nexon,3.2259837544259225e-05
+Random Forest,car_name_Tata Safari,0.0009056064397700301
+Random Forest,car_name_Tata Tiago,0.0003109539750840288
+Random Forest,car_name_Tata Tigor,0.00010370444814868743
+Random Forest,car_name_Toyota Camry,5.864524967160124e-05
+Random Forest,car_name_Toyota Fortuner,0.0010193308885048963
+Random Forest,car_name_Toyota Innova,0.0012299480180359222
+Random Forest,car_name_Toyota Yaris,1.2715780964066771e-05
+Random Forest,car_name_Volkswagen Polo,0.00020001656084461274
+Random Forest,car_name_Volkswagen Vento,8.791440673449848e-05
+Random Forest,car_name_infrequent_sklearn,0.0004826053181706321
+Random Forest,seller_type_Dealer,0.002124246498729747
+Random Forest,seller_type_Individual,0.0022583252822207626
+Random Forest,seller_type_Trustmark Dealer,2.237652190075753e-05
+Random Forest,fuel_type_CNG,0.00016348750682259304
+Random Forest,fuel_type_Diesel,0.013999566230391638
+Random Forest,fuel_type_LPG,0.00016509764528959873
+Random Forest,fuel_type_Petrol,0.008224839764122204
+Random Forest,fuel_type_infrequent_sklearn,4.9855849725001275e-06
+Random Forest,transmission_type_Automatic,0.033467432227227215
+Random Forest,transmission_type_Manual,0.02693413361797941
+Random Forest,brand_tier_economy,0.0037482954581502846
+Random Forest,brand_tier_luxury,0.046437987815653656
+Random Forest,brand_tier_premium,0.0028949870750793654
+Extra Trees,vehicle_age,0.1913859245576697
+Extra Trees,km_driven,0.02112301161317038
+Extra Trees,km_driven_log,0.022637798455916534
+Extra Trees,km_per_year,0.013872591165352522
+Extra Trees,mileage,0.01384582899406627
+Extra Trees,engine,0.06730398963429864
+Extra Trees,max_power,0.13851292364811463
+Extra Trees,power_per_engine,0.02739174571207856
+Extra Trees,seats,0.012292973519640848
+Extra Trees,brand_Audi,0.0003752279689102183
+Extra Trees,brand_BMW,0.0009045040032730907
+Extra Trees,brand_Datsun,0.0010398252669518008
+Extra Trees,brand_Ford,0.0016446349082629252
+Extra Trees,brand_Honda,0.001317104096657626
+Extra Trees,brand_Hyundai,0.0013728755461508008
+Extra Trees,brand_Jaguar,0.0002644444419173037
+Extra Trees,brand_Jeep,0.00034758250142136334
+Extra Trees,brand_Kia,0.0003332264414471725
+Extra Trees,brand_Land Rover,0.000684666181540811
+Extra Trees,brand_MG,9.241846329843912e-05
+Extra Trees,brand_Mahindra,0.001810960899543574
+Extra Trees,brand_Maruti,0.0022455317502663207
+Extra Trees,brand_Mercedes-Benz,0.0005907748495723008
+Extra Trees,brand_Mini,7.91920038341106e-05
+Extra Trees,brand_Nissan,8.906131977374327e-05
+Extra Trees,brand_Porsche,0.0004147015861365194
+Extra Trees,brand_Renault,0.0006685527252219631
+Extra Trees,brand_Skoda,0.000723663764617908
+Extra Trees,brand_Tata,0.0009617575677093318
+Extra Trees,brand_Toyota,0.019407512744932045
+Extra Trees,brand_Volkswagen,0.0009200074406221583
+Extra Trees,brand_Volvo,0.00010224248342776234
+Extra Trees,brand_infrequent_sklearn,0.0005743726701295933
+Extra Trees,car_name_Audi A4,0.0005278297267677908
+Extra Trees,car_name_Audi A6,0.00013600608346573022
+Extra Trees,car_name_Audi Q7,4.79017189585185e-05
+Extra Trees,car_name_BMW 3,0.0009235066653866678
+Extra Trees,car_name_BMW 5,0.0003637708449219192
+Extra Trees,car_name_BMW 6,4.145741602046949e-05
+Extra Trees,car_name_BMW 7,0.00024029264578100546
+Extra Trees,car_name_BMW X1,0.0003810614653065076
+Extra Trees,car_name_BMW X3,0.00014511915870220427
+Extra Trees,car_name_BMW X5,0.00010512528965941026
+Extra Trees,car_name_Datsun GO,0.00029560186635565274
+Extra Trees,car_name_Datsun RediGO,0.0003462985433696562
+Extra Trees,car_name_Ford Aspire,0.00019872807754366868
+Extra Trees,car_name_Ford Ecosport,0.00036566211578440653
+Extra Trees,car_name_Ford Endeavour,0.000607636768668471
+Extra Trees,car_name_Ford Figo,0.005864238557269197
+Extra Trees,car_name_Ford Freestyle,5.855798418164415e-05
+Extra Trees,car_name_Honda Amaze,0.001364644632032006
+Extra Trees,car_name_Honda CR-V,0.0003823478143209231
+Extra Trees,car_name_Honda City,0.0018075538696652493
+Extra Trees,car_name_Honda Civic,0.0009074354126301229
+Extra Trees,car_name_Honda Jazz,0.00024530887282310645
+Extra Trees,car_name_Honda WR-V,0.0004083378827466096
+Extra Trees,car_name_Hyundai Creta,0.005192535199205657
+Extra Trees,car_name_Hyundai Elantra,0.00038431774432757
+Extra Trees,car_name_Hyundai Grand,0.0017587500930757304
+Extra Trees,car_name_Hyundai Santro,0.0011176594632319003
+Extra Trees,car_name_Hyundai Venue,0.00028129470854682984
+Extra Trees,car_name_Hyundai Verna,0.0012977011767151122
+Extra Trees,car_name_Hyundai i10,0.006559678396759269
+Extra Trees,car_name_Hyundai i20,0.0009547198092199012
+Extra Trees,car_name_Jaguar XF,0.00024045396158868022
+Extra Trees,car_name_Jeep Compass,0.00018820790234946215
+Extra Trees,car_name_Kia Seltos,0.0003047044232429025
+Extra Trees,car_name_Land Rover Rover,0.0006819300854897268
+Extra Trees,car_name_MG Hector,0.0001227214526769168
+Extra Trees,car_name_Mahindra Bolero,0.0008697414532646913
+Extra Trees,car_name_Mahindra KUV,0.00031419868889612457
+Extra Trees,car_name_Mahindra KUV100,9.26067243395137e-05
+Extra Trees,car_name_Mahindra Marazzo,3.611682147921416e-05
+Extra Trees,car_name_Mahindra Scorpio,0.0008744335003859614
+Extra Trees,car_name_Mahindra Thar,0.00014212192213458916
+Extra Trees,car_name_Mahindra XUV300,6.897869132973311e-05
+Extra Trees,car_name_Mahindra XUV500,0.0013963767869821675
+Extra Trees,car_name_Maruti Alto,0.027999319458136402
+Extra Trees,car_name_Maruti Baleno,0.0009493960781602963
+Extra Trees,car_name_Maruti Celerio,0.000648465977675681
+Extra Trees,car_name_Maruti Ciaz,0.0009234160984670917
+Extra Trees,car_name_Maruti Dzire VXI,2.306835059060596e-05
+Extra Trees,car_name_Maruti Eeco,0.0013105680462050825
+Extra Trees,car_name_Maruti Ertiga,0.0015090768303658965
+Extra Trees,car_name_Maruti Ignis,0.00018299161831968774
+Extra Trees,car_name_Maruti S-Presso,1.2465510640196438e-05
+Extra Trees,car_name_Maruti Swift,0.000768692252003413
+Extra Trees,car_name_Maruti Swift Dzire,0.0006683712761887209
+Extra Trees,car_name_Maruti Vitara,0.0011276497214175595
+Extra Trees,car_name_Maruti Wagon R,0.0077164411216788615
+Extra Trees,car_name_Mercedes-Benz C-Class,0.0009201097311102475
+Extra Trees,car_name_Mercedes-Benz E-Class,0.0006619459582923317
+Extra Trees,car_name_Mercedes-Benz GL-Class,0.0002546260407704685
+Extra Trees,car_name_Mercedes-Benz GLS,0.0003509127906496396
+Extra Trees,car_name_Mercedes-Benz S-Class,0.000316308216223523
+Extra Trees,car_name_Mini Cooper,7.911185346727517e-05
+Extra Trees,car_name_Porsche Cayenne,0.0002724986555207153
+Extra Trees,car_name_Renault Duster,0.00016526920303947256
+Extra Trees,car_name_Renault KWID,0.0013330410728490982
+Extra Trees,car_name_Renault Triber,0.00010870784278200009
+Extra Trees,car_name_Skoda Octavia,0.0003289249269431946
+Extra Trees,car_name_Skoda Rapid,0.00020149859350218152
+Extra Trees,car_name_Skoda Superb,0.0006719150083581057
+Extra Trees,car_name_Tata Harrier,0.00020793561598438136
+Extra Trees,car_name_Tata Hexa,0.00010169335504232257
+Extra Trees,car_name_Tata Nexon,9.992506079552671e-05
+Extra Trees,car_name_Tata Safari,0.001261561536879569
+Extra Trees,car_name_Tata Tiago,0.0008058932413063987
+Extra Trees,car_name_Tata Tigor,8.004381478869704e-05
+Extra Trees,car_name_Toyota Camry,0.0002798086794339843
+Extra Trees,car_name_Toyota Fortuner,0.0026042687214533557
+Extra Trees,car_name_Toyota Innova,0.002296326585960135
+Extra Trees,car_name_Toyota Yaris,4.460922151000487e-05
+Extra Trees,car_name_Volkswagen Polo,0.0005461427637316499
+Extra Trees,car_name_Volkswagen Vento,0.00027516326788862646
+Extra Trees,car_name_infrequent_sklearn,0.0026579058948242515
+Extra Trees,seller_type_Dealer,0.003178668008479174
+Extra Trees,seller_type_Individual,0.0034183150220999862
+Extra Trees,seller_type_Trustmark Dealer,0.0001060172373140057
+Extra Trees,fuel_type_CNG,0.000483184288002884
+Extra Trees,fuel_type_Diesel,0.045605917236181445
+Extra Trees,fuel_type_LPG,0.00014436123438474427
+Extra Trees,fuel_type_Petrol,0.01475636568936172
+Extra Trees,fuel_type_infrequent_sklearn,3.961005010963541e-06
+Extra Trees,transmission_type_Automatic,0.0396971964874454
+Extra Trees,transmission_type_Manual,0.08258092311313299
+Extra Trees,brand_tier_economy,0.005382127615209067
+Extra Trees,brand_tier_luxury,0.1555448861030641
+Extra Trees,brand_tier_premium,0.0043567056238272926

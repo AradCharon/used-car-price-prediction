@@ -1,0 +1,54 @@
+{
+    "source_file": "/home/claude/work/used-car_price/data/raw/bama/bama_ml_dataset.csv",
+    "rows_before_cleaning": 39526,
+    "link_duplicates_removed": 0,
+    "content_duplicates_removed": 1350,
+    "content_duplicate_definition": "identical on every column except link",
+    "duplicate_rows_saved": 2263,
+    "rows_after_cleaning": 38176,
+    "year_calendar_counts": {
+        "jalali": 25322,
+        "gregorian": 12854
+    },
+    "year_invalid_after_conversion": 1,
+    "year_unparsed": 0,
+    "listing_kind_counts": {
+        "car": 37215,
+        "purchase_order": 829,
+        "presale": 132
+    },
+    "price_type_counts": {
+        "Cash": 29977,
+        "Negotiable": 6876,
+        "Installment": 1323
+    },
+    "price_non_positive_values": 6876,
+    "price_unit_assumption": "toman",
+    "price_floor_toman": 100000000,
+    "price_below_floor_set_to_missing": 14,
+    "price_outliers_flagged": 283,
+    "mileage_negative": 0,
+    "mileage_above_limit_set_to_missing": 5,
+    "mileage_per_year_rule": "mileage_km / max(vehicle_age, 1) > 150000",
+    "mileage_per_year_set_to_missing": 43,
+    "mileage_zero_suspect_set_to_missing": 224,
+    "mileage_zero_kept_for_new_cars": 11949,
+    "engine_converted_from_cc": 191,
+    "engine_invalid_set_to_missing": 0,
+    "engine_missing_after_cleaning": 5225,
+    "unmapped_categories": {
+        "body_color": [],
+        "inside_color": [],
+        "transmission": [],
+        "body_status_unmapped_rows": 0
+    },
+    "exclusion_reason_counts": {
+        "eligible": 29142,
+        "negotiable_price": 6743,
+        "installment_price": 1317,
+        "voucher_or_presale": 961,
+        "implausible_price": 13
+    },
+    "rows_modeling_eligible": 29142,
+    "missing_cells_after_cleaning": 45604
+}

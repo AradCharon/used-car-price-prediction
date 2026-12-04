@@ -1,0 +1,28 @@
+{
+    "HistGradientBoosting": {
+        "min_samples_leaf": 10,
+        "max_leaf_nodes": 15,
+        "max_iter": 600,
+        "max_depth": 6,
+        "learning_rate": 0.08,
+        "l2_regularization": 10.0
+    },
+    "XGBoost": {
+        "subsample": 1.0,
+        "reg_lambda": 5.0,
+        "n_estimators": 800,
+        "min_child_weight": 5,
+        "max_depth": 4,
+        "learning_rate": 0.12,
+        "colsample_bytree": 0.5
+    },
+    "LightGBM": {
+        "subsample": 0.85,
+        "reg_lambda": 10.0,
+        "num_leaves": 63,
+        "n_estimators": 300,
+        "min_child_samples": 5,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.5
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "source_file": "/home/claude/work/used-car_price/data/raw/bama/bama_ml_dataset.csv",
+    "rows": 39526,
+    "columns": 13,
+    "memory_mb": 28.911,
+    "duplicate_rows": 0,
+    "missing_cells": 5603,
+    "missing_percentage": 1.09,
+    "schema": {
+        "missing_expected_columns": [],
+        "extra_columns": [],
+        "column_order": [
+            "brand",
+            "model",
+            "year",
+            "mileage_km",
+            "city",
+            "price",
+            "price_type",
+            "transmission",
+            "body_color",
+            "inside_color",
+            "body_status",
+            "engine_liter",
+            "link"
+        ]
+    },
+    "dtypes": {
+        "brand": "str",
+        "model": "str",
+        "year": "int64",
+        "mileage_km": "int64",
+        "city": "str",
+        "price": "int64",
+        "price_type": "str",
+        "transmission": "str",
+        "body_color": "str",
+        "inside_color": "str",
+        "body_status": "str",
+        "engine_liter": "float64",
+        "link": "str"
+    }
+}

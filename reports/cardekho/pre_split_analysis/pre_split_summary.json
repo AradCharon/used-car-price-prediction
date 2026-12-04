@@ -1,0 +1,26 @@
+{
+    "raw_shape": [
+        15411,
+        14
+    ],
+    "cleaned_shape": [
+        15244,
+        14
+    ],
+    "pre_split_shape": [
+        15244,
+        18
+    ],
+    "missing_values_pre_split": 41,
+    "missing_by_column": {
+        "km_driven": 13,
+        "seats": 2,
+        "km_per_year": 13,
+        "km_driven_log": 13
+    },
+    "duplicate_rows_pre_split": 0,
+    "target_min": 40000.0,
+    "target_median": 559000.0,
+    "target_max": 39500000.0,
+    "train_test_split_performed": false
+}

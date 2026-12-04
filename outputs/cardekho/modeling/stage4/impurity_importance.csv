@@ -1,0 +1,259 @@
+model,feature,importance
+Random Forest (tuned),vehicle_age,0.18342516613379226
+Random Forest (tuned),km_driven,0.023731018833341215
+Random Forest (tuned),km_driven_log,0.022172445850471404
+Random Forest (tuned),km_per_year,0.016158890895199673
+Random Forest (tuned),mileage,0.020594956605951283
+Random Forest (tuned),engine,0.17243216532327338
+Random Forest (tuned),max_power,0.2942400192182801
+Random Forest (tuned),power_per_engine,0.06678113680917268
+Random Forest (tuned),seats,0.008354905743623128
+Random Forest (tuned),brand_Audi,0.0003139347799386785
+Random Forest (tuned),brand_BMW,0.00014242211060996911
+Random Forest (tuned),brand_Datsun,0.0004648014818409347
+Random Forest (tuned),brand_Ford,0.0008050009075730096
+Random Forest (tuned),brand_Honda,0.0006080939831905874
+Random Forest (tuned),brand_Hyundai,0.0007486411924894096
+Random Forest (tuned),brand_Jaguar,0.00012279499377369606
+Random Forest (tuned),brand_Jeep,6.363092552356714e-05
+Random Forest (tuned),brand_Kia,0.00023029685013554644
+Random Forest (tuned),brand_Land Rover,0.0004043280297910597
+Random Forest (tuned),brand_MG,2.3149547032470416e-05
+Random Forest (tuned),brand_Mahindra,0.0017769690090513332
+Random Forest (tuned),brand_Maruti,0.0010221270419094916
+Random Forest (tuned),brand_Mercedes-Benz,0.0007278211098141384
+Random Forest (tuned),brand_Mini,4.3704016521012145e-05
+Random Forest (tuned),brand_Nissan,7.477321369971648e-06
+Random Forest (tuned),brand_Porsche,0.0001377580257615445
+Random Forest (tuned),brand_Renault,0.0001998888598301625
+Random Forest (tuned),brand_Skoda,0.000711419459762604
+Random Forest (tuned),brand_Tata,0.0008565153222483778
+Random Forest (tuned),brand_Toyota,0.004281174094718659
+Random Forest (tuned),brand_Volkswagen,0.00032268130310136823
+Random Forest (tuned),brand_Volvo,2.5237284390829607e-05
+Random Forest (tuned),brand_infrequent_sklearn,0.00021555446951040632
+Random Forest (tuned),car_name_Audi A4,0.00022070526821155713
+Random Forest (tuned),car_name_Audi A6,7.144461059512416e-05
+Random Forest (tuned),car_name_Audi Q7,1.5259455313741704e-05
+Random Forest (tuned),car_name_BMW 3,0.00031507630783184673
+Random Forest (tuned),car_name_BMW 5,0.0001606152221295007
+Random Forest (tuned),car_name_BMW 6,1.3909117733276851e-05
+Random Forest (tuned),car_name_BMW 7,5.9363735544767164e-05
+Random Forest (tuned),car_name_BMW X1,0.00012253766243068592
+Random Forest (tuned),car_name_BMW X3,7.612679461301632e-05
+Random Forest (tuned),car_name_BMW X5,2.5817685044116902e-05
+Random Forest (tuned),car_name_Datsun GO,0.0001383947372835759
+Random Forest (tuned),car_name_Datsun RediGO,0.00020482549902154585
+Random Forest (tuned),car_name_Ford Aspire,7.728281451801889e-05
+Random Forest (tuned),car_name_Ford Ecosport,0.00021207745151298162
+Random Forest (tuned),car_name_Ford Endeavour,0.00011137174903220895
+Random Forest (tuned),car_name_Ford Figo,0.0013412007574150752
+Random Forest (tuned),car_name_Ford Freestyle,2.6775828395497707e-05
+Random Forest (tuned),car_name_Honda Amaze,0.0009426036241705939
+Random Forest (tuned),car_name_Honda CR-V,2.571335116628377e-05
+Random Forest (tuned),car_name_Honda City,0.0008574109584000139
+Random Forest (tuned),car_name_Honda Civic,0.0002099250210662427
+Random Forest (tuned),car_name_Honda Jazz,0.0001710159852273982
+Random Forest (tuned),car_name_Honda WR-V,7.034497522768276e-05
+Random Forest (tuned),car_name_Hyundai Creta,0.002853703760685616
+Random Forest (tuned),car_name_Hyundai Elantra,0.00023314662020881242
+Random Forest (tuned),car_name_Hyundai Grand,0.0006798096871571131
+Random Forest (tuned),car_name_Hyundai Santro,0.00020853381791952644
+Random Forest (tuned),car_name_Hyundai Venue,0.000348910808574455
+Random Forest (tuned),car_name_Hyundai Verna,0.0004259153863729175
+Random Forest (tuned),car_name_Hyundai i10,0.0019973831168015876
+Random Forest (tuned),car_name_Hyundai i20,0.0006364558040143607
+Random Forest (tuned),car_name_Jaguar XF,7.791527576832346e-05
+Random Forest (tuned),car_name_Jeep Compass,2.0795998482632133e-05
+Random Forest (tuned),car_name_Kia Seltos,0.0002096292516883782
+Random Forest (tuned),car_name_Land Rover Rover,0.0003806075870930402
+Random Forest (tuned),car_name_MG Hector,1.8215470306578398e-05
+Random Forest (tuned),car_name_Mahindra Bolero,0.0007794605156847064
+Random Forest (tuned),car_name_Mahindra KUV,0.00011551196564789818
+Random Forest (tuned),car_name_Mahindra KUV100,1.3518213749993557e-05
+Random Forest (tuned),car_name_Mahindra Marazzo,2.0471872515729315e-05
+Random Forest (tuned),car_name_Mahindra Scorpio,0.00038713740292941603
+Random Forest (tuned),car_name_Mahindra Thar,3.997350460066335e-05
+Random Forest (tuned),car_name_Mahindra XUV300,2.0460624405233824e-05
+Random Forest (tuned),car_name_Mahindra XUV500,0.0008378265042660228
+Random Forest (tuned),car_name_Maruti Alto,0.01102606895711941
+Random Forest (tuned),car_name_Maruti Baleno,0.00047128643064828495
+Random Forest (tuned),car_name_Maruti Celerio,0.0003428503095592996
+Random Forest (tuned),car_name_Maruti Ciaz,0.00018214267135518332
+Random Forest (tuned),car_name_Maruti Dzire VXI,1.4484179993367962e-05
+Random Forest (tuned),car_name_Maruti Eeco,0.0001345029404919552
+Random Forest (tuned),car_name_Maruti Ertiga,0.0003947268857077048
+Random Forest (tuned),car_name_Maruti Ignis,0.00012824703315205018
+Random Forest (tuned),car_name_Maruti S-Presso,3.6121965888335484e-06
+Random Forest (tuned),car_name_Maruti Swift,0.00040496741998654673
+Random Forest (tuned),car_name_Maruti Swift Dzire,0.000504414294891235
+Random Forest (tuned),car_name_Maruti Vitara,0.00014545930490270697
+Random Forest (tuned),car_name_Maruti Wagon R,0.0011322678266233934
+Random Forest (tuned),car_name_Mercedes-Benz C-Class,0.00015637584514486492
+Random Forest (tuned),car_name_Mercedes-Benz E-Class,0.00021723792444092188
+Random Forest (tuned),car_name_Mercedes-Benz GL-Class,0.00014414495040289117
+Random Forest (tuned),car_name_Mercedes-Benz GLS,5.2427419590428094e-05
+Random Forest (tuned),car_name_Mercedes-Benz S-Class,7.541127702727193e-05
+Random Forest (tuned),car_name_Mini Cooper,7.386049451297644e-05
+Random Forest (tuned),car_name_Porsche Cayenne,9.648920921013887e-05
+Random Forest (tuned),car_name_Renault Duster,6.900778659216194e-05
+Random Forest (tuned),car_name_Renault KWID,0.00038274752177172165
+Random Forest (tuned),car_name_Renault Triber,4.744819690374865e-05
+Random Forest (tuned),car_name_Skoda Octavia,7.810134643972996e-05
+Random Forest (tuned),car_name_Skoda Rapid,7.133086027158618e-05
+Random Forest (tuned),car_name_Skoda Superb,0.0006923500221752528
+Random Forest (tuned),car_name_Tata Harrier,0.00010732501143617871
+Random Forest (tuned),car_name_Tata Hexa,3.994019729552435e-05
+Random Forest (tuned),car_name_Tata Nexon,3.2259837544259225e-05
+Random Forest (tuned),car_name_Tata Safari,0.0009056064397700301
+Random Forest (tuned),car_name_Tata Tiago,0.0003109539750840288
+Random Forest (tuned),car_name_Tata Tigor,0.00010370444814868743
+Random Forest (tuned),car_name_Toyota Camry,5.864524967160124e-05
+Random Forest (tuned),car_name_Toyota Fortuner,0.0010193308885048963
+Random Forest (tuned),car_name_Toyota Innova,0.0012299480180359222
+Random Forest (tuned),car_name_Toyota Yaris,1.2715780964066771e-05
+Random Forest (tuned),car_name_Volkswagen Polo,0.00020001656084461274
+Random Forest (tuned),car_name_Volkswagen Vento,8.791440673449848e-05
+Random Forest (tuned),car_name_infrequent_sklearn,0.0004826053181706321
+Random Forest (tuned),seller_type_Dealer,0.002124246498729747
+Random Forest (tuned),seller_type_Individual,0.0022583252822207626
+Random Forest (tuned),seller_type_Trustmark Dealer,2.237652190075753e-05
+Random Forest (tuned),fuel_type_CNG,0.00016348750682259304
+Random Forest (tuned),fuel_type_Diesel,0.013999566230391638
+Random Forest (tuned),fuel_type_LPG,0.00016509764528959873
+Random Forest (tuned),fuel_type_Petrol,0.008224839764122204
+Random Forest (tuned),fuel_type_infrequent_sklearn,4.9855849725001275e-06
+Random Forest (tuned),transmission_type_Automatic,0.033467432227227215
+Random Forest (tuned),transmission_type_Manual,0.02693413361797941
+Random Forest (tuned),brand_tier_economy,0.0037482954581502846
+Random Forest (tuned),brand_tier_luxury,0.046437987815653656
+Random Forest (tuned),brand_tier_premium,0.0028949870750793654
+Extra Trees (tuned),vehicle_age,0.2164718745117092
+Extra Trees (tuned),km_driven,0.011199965550766734
+Extra Trees (tuned),km_driven_log,0.012780731762708688
+Extra Trees (tuned),km_per_year,0.0042394617516467075
+Extra Trees (tuned),mileage,0.009761157038819041
+Extra Trees (tuned),engine,0.07710004834859607
+Extra Trees (tuned),max_power,0.1632141081947017
+Extra Trees (tuned),power_per_engine,0.018797314640640432
+Extra Trees (tuned),seats,0.011985869343289822
+Extra Trees (tuned),brand_Audi,0.00029397072800534476
+Extra Trees (tuned),brand_BMW,0.00035781908526822266
+Extra Trees (tuned),brand_Datsun,0.001037419430766911
+Extra Trees (tuned),brand_Ford,0.0014634991150853452
+Extra Trees (tuned),brand_Honda,0.0009090291156129908
+Extra Trees (tuned),brand_Hyundai,0.0011343775856416341
+Extra Trees (tuned),brand_Jaguar,0.00017242748704624714
+Extra Trees (tuned),brand_Jeep,0.00017112427947894263
+Extra Trees (tuned),brand_Kia,0.0003001575620228255
+Extra Trees (tuned),brand_Land Rover,0.0005292103164045304
+Extra Trees (tuned),brand_MG,7.689140077060181e-05
+Extra Trees (tuned),brand_Mahindra,0.0019411346158937014
+Extra Trees (tuned),brand_Maruti,0.0019155756298466409
+Extra Trees (tuned),brand_Mercedes-Benz,0.0004233780367077869
+Extra Trees (tuned),brand_Mini,3.463470820220977e-05
+Extra Trees (tuned),brand_Nissan,1.0026039229462964e-05
+Extra Trees (tuned),brand_Porsche,0.00030124162468180287
+Extra Trees (tuned),brand_Renault,0.00042365023802141906
+Extra Trees (tuned),brand_Skoda,0.0004618500323344245
+Extra Trees (tuned),brand_Tata,0.0009048041885215461
+Extra Trees (tuned),brand_Toyota,0.019342435896461084
+Extra Trees (tuned),brand_Volkswagen,0.0006529083647791649
+Extra Trees (tuned),brand_Volvo,1.4384150377276664e-05
+Extra Trees (tuned),brand_infrequent_sklearn,0.000248298167045242
+Extra Trees (tuned),car_name_Audi A4,0.0003640617813461755
+Extra Trees (tuned),car_name_Audi A6,0.00011925560123340895
+Extra Trees (tuned),car_name_Audi Q7,2.856804280984301e-05
+Extra Trees (tuned),car_name_BMW 3,0.0007448090392173407
+Extra Trees (tuned),car_name_BMW 5,0.000303605668355064
+Extra Trees (tuned),car_name_BMW 6,1.645935350274209e-05
+Extra Trees (tuned),car_name_BMW 7,0.00016942376939156232
+Extra Trees (tuned),car_name_BMW X1,0.00032225713798900374
+Extra Trees (tuned),car_name_BMW X3,9.931424382721375e-05
+Extra Trees (tuned),car_name_BMW X5,3.8309059035967665e-05
+Extra Trees (tuned),car_name_Datsun GO,0.00018625231703816986
+Extra Trees (tuned),car_name_Datsun RediGO,0.0003983871257489081
+Extra Trees (tuned),car_name_Ford Aspire,0.00018201409378235038
+Extra Trees (tuned),car_name_Ford Ecosport,0.0003026665437926351
+Extra Trees (tuned),car_name_Ford Endeavour,0.000632610006566824
+Extra Trees (tuned),car_name_Ford Figo,0.005900332980383705
+Extra Trees (tuned),car_name_Ford Freestyle,5.1508898742934894e-05
+Extra Trees (tuned),car_name_Honda Amaze,0.001518822366234107
+Extra Trees (tuned),car_name_Honda CR-V,0.00012227724303384927
+Extra Trees (tuned),car_name_Honda City,0.0013461239692056613
+Extra Trees (tuned),car_name_Honda Civic,0.0007663576123485222
+Extra Trees (tuned),car_name_Honda Jazz,0.0002182961683846854
+Extra Trees (tuned),car_name_Honda WR-V,0.000326783109177178
+Extra Trees (tuned),car_name_Hyundai Creta,0.0044816230612945065
+Extra Trees (tuned),car_name_Hyundai Elantra,0.00029168210691963924
+Extra Trees (tuned),car_name_Hyundai Grand,0.001531526572821642
+Extra Trees (tuned),car_name_Hyundai Santro,0.0011007594039028818
+Extra Trees (tuned),car_name_Hyundai Venue,0.0002946882529028081
+Extra Trees (tuned),car_name_Hyundai Verna,0.0010947703818550577
+Extra Trees (tuned),car_name_Hyundai i10,0.006366207511169358
+Extra Trees (tuned),car_name_Hyundai i20,0.0008651355930679144
+Extra Trees (tuned),car_name_Jaguar XF,0.00015554256013445764
+Extra Trees (tuned),car_name_Jeep Compass,6.620017233725107e-05
+Extra Trees (tuned),car_name_Kia Seltos,0.00024998544074225236
+Extra Trees (tuned),car_name_Land Rover Rover,0.0005411644000855912
+Extra Trees (tuned),car_name_MG Hector,6.80635174294787e-05
+Extra Trees (tuned),car_name_Mahindra Bolero,0.000836687533293415
+Extra Trees (tuned),car_name_Mahindra KUV,0.00026944111186169903
+Extra Trees (tuned),car_name_Mahindra KUV100,2.536481284863808e-05
+Extra Trees (tuned),car_name_Mahindra Marazzo,2.4710474853823836e-05
+Extra Trees (tuned),car_name_Mahindra Scorpio,0.0008651529237679752
+Extra Trees (tuned),car_name_Mahindra Thar,6.955176868138546e-05
+Extra Trees (tuned),car_name_Mahindra XUV300,7.641970468752596e-05
+Extra Trees (tuned),car_name_Mahindra XUV500,0.001343028166362657
+Extra Trees (tuned),car_name_Maruti Alto,0.030571311063533658
+Extra Trees (tuned),car_name_Maruti Baleno,0.000570854088573794
+Extra Trees (tuned),car_name_Maruti Celerio,0.000440811064837305
+Extra Trees (tuned),car_name_Maruti Ciaz,0.0005633811515409037
+Extra Trees (tuned),car_name_Maruti Dzire VXI,6.088000051326718e-06
+Extra Trees (tuned),car_name_Maruti Eeco,0.0013490674501657513
+Extra Trees (tuned),car_name_Maruti Ertiga,0.0011519591100829325
+Extra Trees (tuned),car_name_Maruti Ignis,0.00017801737362961877
+Extra Trees (tuned),car_name_Maruti S-Presso,7.017177456157883e-06
+Extra Trees (tuned),car_name_Maruti Swift,0.0004837104643696764
+Extra Trees (tuned),car_name_Maruti Swift Dzire,0.00040919967815342443
+Extra Trees (tuned),car_name_Maruti Vitara,0.0011104272274838577
+Extra Trees (tuned),car_name_Maruti Wagon R,0.006839652055621399
+Extra Trees (tuned),car_name_Mercedes-Benz C-Class,0.0007576047440830445
+Extra Trees (tuned),car_name_Mercedes-Benz E-Class,0.0005724765729500441
+Extra Trees (tuned),car_name_Mercedes-Benz GL-Class,0.00013316326694234697
+Extra Trees (tuned),car_name_Mercedes-Benz GLS,0.00022361562638777746
+Extra Trees (tuned),car_name_Mercedes-Benz S-Class,0.00022060338411884368
+Extra Trees (tuned),car_name_Mini Cooper,4.691900826799968e-05
+Extra Trees (tuned),car_name_Porsche Cayenne,0.00018299987859271978
+Extra Trees (tuned),car_name_Renault Duster,9.017355108782263e-05
+Extra Trees (tuned),car_name_Renault KWID,0.001350928538208107
+Extra Trees (tuned),car_name_Renault Triber,9.156756115171618e-05
+Extra Trees (tuned),car_name_Skoda Octavia,0.00014845995472020422
+Extra Trees (tuned),car_name_Skoda Rapid,0.00014432525010255179
+Extra Trees (tuned),car_name_Skoda Superb,0.0006645969578203356
+Extra Trees (tuned),car_name_Tata Harrier,0.00016369551821649657
+Extra Trees (tuned),car_name_Tata Hexa,5.128468824041192e-05
+Extra Trees (tuned),car_name_Tata Nexon,7.422916004637335e-05
+Extra Trees (tuned),car_name_Tata Safari,0.0012433351592704839
+Extra Trees (tuned),car_name_Tata Tiago,0.0009272831227103699
+Extra Trees (tuned),car_name_Tata Tigor,8.019666636096622e-05
+Extra Trees (tuned),car_name_Toyota Camry,0.00016059091032721804
+Extra Trees (tuned),car_name_Toyota Fortuner,0.0021436076769729283
+Extra Trees (tuned),car_name_Toyota Innova,0.002346517972899098
+Extra Trees (tuned),car_name_Toyota Yaris,2.1951671706895343e-05
+Extra Trees (tuned),car_name_Volkswagen Polo,0.00042666835885419576
+Extra Trees (tuned),car_name_Volkswagen Vento,0.0001530598959228972
+Extra Trees (tuned),car_name_infrequent_sklearn,0.0020508483487803454
+Extra Trees (tuned),seller_type_Dealer,0.002240391756344238
+Extra Trees (tuned),seller_type_Individual,0.002543896943493353
+Extra Trees (tuned),seller_type_Trustmark Dealer,7.124251816004387e-06
+Extra Trees (tuned),fuel_type_CNG,0.00037784964669153965
+Extra Trees (tuned),fuel_type_Diesel,0.03826937782245748
+Extra Trees (tuned),fuel_type_LPG,6.297109000963064e-05
+Extra Trees (tuned),fuel_type_Petrol,0.008045828726858583
+Extra Trees (tuned),fuel_type_infrequent_sklearn,3.0655684855214532e-06
+Extra Trees (tuned),transmission_type_Automatic,0.025214560846064472
+Extra Trees (tuned),transmission_type_Manual,0.05910863328333009
+Extra Trees (tuned),brand_tier_economy,0.0033017334920064654
+Extra Trees (tuned),brand_tier_luxury,0.20655200406318752
+Extra Trees (tuned),brand_tier_premium,0.002673382615761479

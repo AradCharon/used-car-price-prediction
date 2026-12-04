@@ -1,0 +1,15 @@
+,data_type,missing_count,missing_percentage,unique_count
+source_row_id,int64,0,0.0,15411
+car_name,str,0,0.0,121
+brand,str,0,0.0,32
+model,str,0,0.0,120
+vehicle_age,int64,0,0.0,24
+km_driven,int64,0,0.0,3688
+seller_type,str,0,0.0,3
+fuel_type,str,0,0.0,5
+transmission_type,str,0,0.0,2
+mileage,float64,0,0.0,411
+engine,int64,0,0.0,110
+max_power,float64,0,0.0,342
+seats,int64,0,0.0,8
+selling_price,int64,0,0.0,1086
