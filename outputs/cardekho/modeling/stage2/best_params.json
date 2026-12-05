@@ -1,6 +1,0 @@
-{
-    "Decision Tree": {
-        "max_depth": null,
-        "min_samples_leaf": 10
-    }
-}

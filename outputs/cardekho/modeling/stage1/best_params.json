@@ -1,8 +1,0 @@
-{
-    "Ridge": {
-        "alpha": 0.1
-    },
-    "Lasso": {
-        "alpha": 1e-05
-    }
-}

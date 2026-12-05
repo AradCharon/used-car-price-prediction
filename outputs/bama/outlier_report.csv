@@ -1,6 +1,0 @@
-feature,lower_bound,upper_bound,outlier_count,outlier_percentage
-price_toman,-5175000000.0,12385000000.0,2545,8.73
-mileage_km,-270000.0,474000.0,453,1.56
-vehicle_age,-15.5,28.5,304,1.04
-engine_liter,0.75,2.75,845,3.27
-km_per_year,-19554.48717948718,43021.581196581195,298,1.03
