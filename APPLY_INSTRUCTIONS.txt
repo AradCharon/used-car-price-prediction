@@ -1,0 +1,26 @@
+USED-CAR PROJECT UPDATE BUNDLE
+
+1. Extract this ZIP into the root of your existing used-car-price-prediction project.
+   Allow the included files to overwrite the matching paths.
+2. Run:
+       python -m pip install -r requirements.txt
+       python apply_bama_patch.py
+       python -m pytest -q
+       python src/data/run_all.py
+
+The Divar raw dataset is included at:
+       data/raw/divar/final2024.csv
+
+The bundle contains changed/new project files plus the Divar raw dataset. It is an
+overlay/update bundle, not a complete copy of the Git repository. Keep the rest of
+your existing repository (notebooks, CarDekho/Bama raw data, reports and history).
+
+Important:
+- The Bama patcher edits the existing src/data/clean_bama.py in place. It is
+  idempotent and can be run again safely.
+- Divar's full clean/model run requires the Bama raw dataset so clean_bama.py can
+  generate the complete brand map.
+- Cars Database remains pending because its cleaning logic is still a placeholder.
+- Divar model training uses CatBoost, LightGBM and XGBoost. It uses a chronological
+  70/15/15 split within the 2024 wave; the 2022 wave is kept separate for drift
+  diagnostics.
