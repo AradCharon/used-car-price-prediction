@@ -2,22 +2,54 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
+dist/
 .venv/
 venv/
 env/
 
-# Jupyter
+# Jupyter and IDE
 .ipynb_checkpoints/
-
-# OS / IDE
-.DS_Store
-Thumbs.db
+.jupyter/
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
 
-# Generated outputs and models
-outputs/
-*.joblib
+# Environment and secrets
+.env
+.env.*
+!.env.example
 *.log
 
-# Keep raw source datasets tracked unless explicitly excluded.
+# Local datasets and generated arrays (kept in the delivery archive, not committed by default)
+data/raw/*
+!data/raw/*/
+data/raw/*/*
+!data/raw/*/.gitkeep
+
+data/interim/*
+!data/interim/*/
+data/interim/*/*
+!data/interim/*/.gitkeep
+
+data/processed/*
+!data/processed/*/
+data/processed/*/*
+!data/processed/*/.gitkeep
+
+# Generated experiment outputs and trained artifacts
+outputs/**
+models/**
+*.joblib
+*.pkl
+*.pickle
+
+# Generated research reports
+reports/**/research/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/

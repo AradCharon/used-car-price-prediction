@@ -1,128 +1,261 @@
-# Used-Car Price Prediction — Multi-Source Pipeline
+# Used-Car Price Prediction Across Multiple Markets
 
-A reproducible, source-wise pipeline for used-car listing inspection, cleaning, standardization and price modeling. Datasets are cleaned independently; no cross-market merge is performed.
+A reproducible data-science project for quality assessment, market analysis and used-car asking-price modeling across three independent datasets: **CarDekho (India)**, **Bama (Iran)** and **Divar (Iran)**.
+
+> **Project status:** CarDekho has a multi-stage model comparison. Bama and Divar have cleaning/standardization workflows and advanced statistical-analysis notebooks. Modeling on the Iranian datasets is a planned next phase and is not claimed as completed in the current repository snapshot.
+
+## Contents
+
+- [Research objective](#research-objective)
+- [Dataset status](#dataset-status)
+- [Repository structure](#repository-structure)
+- [Environment setup](#environment-setup)
+- [Data placement](#data-placement)
+- [Run the project](#run-the-project)
+- [Notebook guide](#notebook-guide)
+- [Modeling protocol](#modeling-protocol)
+- [Current CarDekho results](#current-cardekho-results)
+- [Statistical-analysis methods](#statistical-analysis-methods)
+- [Reproducibility and limitations](#reproducibility-and-limitations)
+
+## Research objective
+
+The project investigates how listing attributes relate to used-car asking prices and evaluates machine-learning methods for price prediction. The longer-term objective is to compare predictive behavior across markets while respecting their different currencies, listing mechanisms, feature schemas and economic conditions.
+
+The three datasets are deliberately processed **independently**. INR and toman prices are not pooled into one target, and a model trained on the Indian market is not assumed to generalize to Iran without retraining and evaluation.
 
 ## Dataset status
 
-| Dataset | Market | Raw data | Cleaning | Modeling |
-|---|---|---:|---:|---:|
-| CarDekho | India (INR) | Included | Implemented | Baseline/tree/boosting benchmark |
-| Bama | Iran (Toman) | Included in the existing project | Implemented | Not yet implemented |
-| Divar | Iran (Toman) | `data/raw/divar/final2024.csv` | Implemented | Temporal benchmark: CatBoost, LightGBM, XGBoost |
-| Cars Database | - | Not supplied | Pending | Pending |
+| Dataset | Market / currency | Data preparation | Advanced analysis | Modeling |
+|---|---|---|---|---|
+| CarDekho | India / INR | Implemented | EDA and preprocessing notebooks | 12 distinct model configurations compared |
+| Bama | Iran / toman | Implemented | Advanced statistical analysis notebook | Not yet implemented in the supplied workflow |
+| Divar | Iran / toman | Implemented; raw scrape file may need to be supplied separately | Advanced statistical and two-wave drift analysis | Not yet implemented in the supplied workflow |
 
-The Divar source file contains 406,923 rows and 19 columns. It includes a March 2022 scrape wave and a May–June 2024 scrape wave. The supplied source file is placed at `data/raw/divar/final2024.csv`.
+**Price definition:** targets represent advertised asking prices. They are not verified transaction prices.
 
-## Quick start
+## Repository structure
+
+```text
+used-car-price-prediction/
+├── README.md
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+├── data/
+│   ├── raw/                  # Source datasets (local; excluded from Git)
+│   ├── interim/              # Cleaned and standardized datasets
+│   └── processed/            # Feature-engineered and split modeling tables
+├── docs/
+│   ├── METHODOLOGY.md
+│   └── PROJECT_STRUCTURE.md
+├── notebooks/
+│   ├── 01_data_quality/
+│   ├── 02_market_analysis/
+│   ├── 03_preprocessing/
+│   └── 04_modeling/
+├── outputs/                  # Machine-readable experiment outputs
+├── reports/                  # Figures and report assets
+├── src/
+│   ├── analysis/
+│   ├── data/
+│   ├── features/
+│   ├── models/
+│   ├── preprocessing/
+│   └── visualization/
+└── tests/
+```
+
+A detailed folder-by-folder explanation is available in [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
+
+## Environment setup
+
+Python 3.10 or newer is recommended.
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python apply_bama_patch.py
-python src/data/run_all.py
 ```
 
-`apply_bama_patch.py` applies the multi-reason exclusion audit and fixed reference-date policy to the existing `src/data/clean_bama.py`. Run it once after overlaying this update bundle.
-
-The pipeline:
-1. Inspects the available raw datasets.
-2. Cleans CarDekho and Bama when their raw files are present.
-3. Cleans Divar only when its raw file and the shared Bama brand map are available.
-4. Prepares the CarDekho train/test matrices and runs its model benchmark.
-5. Runs Divar temporal modeling after successful Divar cleaning.
-6. Skips unavailable sources instead of terminating the entire run.
-
-Run individual steps:
+Activate the environment:
 
 ```bash
-python src/data/inspect_data.py
-python src/data/clean_cardekho.py
-python src/data/clean_bama.py
-python src/data/clean_divar.py
-python src/preprocessing/prepare_cardekho.py
-python src/models/train_cardekho.py
-python src/models/train_divar.py
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
 ```
 
-## Divar data decisions
+Install dependencies:
 
-### Duplicate policy
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-The previous content-based rule removed records that matched on all fields except `id`, `title` and `time`. This could delete distinct cars with identical observed attributes, especially in the 2022 wave where IDs are absent.
+Register a Jupyter kernel:
 
-The revised policy is conservative:
+```bash
+python -m ipykernel install --user --name used-car-price --display-name "Python (Used Car Price)"
+```
 
-- Remove exact full-row duplicates.
-- For repeated non-null listing IDs, retain the latest timestamp.
-- Do not delete content-similar rows without IDs. Export them to `outputs/divar/possible_content_duplicates_retained.csv.gz` for manual review.
-- Export actual removed rows to `outputs/divar/duplicate_rows_removed.csv.gz`.
+## Data placement
 
-### Price eligibility
+Expected raw paths:
 
-`Cash and Installment`, `Installment`, `Negotiable` and `Hidden` are not treated as directly comparable cash sale prices. They are excluded from the modeling target. Missing selling method remains `Unspecified`; an otherwise valid positive price can remain eligible, but the model receives the `price_type` feature.
+| Dataset | Expected file |
+|---|---|
+| CarDekho | `data/raw/cardekho/cardekho.csv` |
+| Bama | `data/raw/bama/bama_ml_dataset.csv` |
+| Divar | `data/raw/divar/final2024.csv` |
 
-Placeholder prices (repeated-digit values), non-positive prices and prices below the configured plausibility floor are not used as targets. Price outliers are flagged rather than automatically removed.
+The supplied archive contains the local data artifacts available in the working copy. The raw Divar source file is not included in the original project snapshot; a standardized Divar table is present under `data/interim/divar/` and can be used by the advanced research notebook. To regenerate Divar cleaning from scratch, supply the original raw CSV at the path above.
 
-### Multiple exclusion reasons
+Raw and derived datasets are excluded from Git by default because they may be large or subject to source-specific redistribution terms. Keep local data files in your working copy. Do not publish data unless redistribution is permitted.
 
-All applicable exclusion reasons are retained as a `|`-separated string, rather than allowing a later condition to overwrite an earlier reason. Each row remains auditable.
+## Run the project
 
-### Reference date and vehicle age
+Run commands from the repository root.
 
-Divar vehicle age is measured at the listing date (`listing_date - model_year`), not at the date the script happens to run. If a listing timestamp is missing, the fixed fallback date is `2026-12-31`. Bama has no listing timestamp in its current schema and uses the same fixed reference year, 2026. This prevents outputs changing merely because the pipeline is run in a different calendar year.
+### 1. Inspect source datasets
 
-### Temporal validation
+```bash
+python src/data/inspect_data.py cardekho bama
+```
 
-The two Divar scrape waves have different price levels. They are not randomly mixed into one split.
+If the raw Divar file is available:
 
-The primary Divar benchmark uses eligible 2024 listings only, sorted by listing date:
-- earliest 70% of distinct dates: training;
-- next 15%: validation and model selection;
-- latest 15%: untouched temporal test.
+```bash
+python src/data/inspect_data.py divar
+```
 
-The 2022 wave is kept out of the primary model fit and summarized separately in `wave_price_drift.csv`. This is a within-2024 temporal evaluation, not proof of generalization to future years or other Iranian marketplaces.
+### 2. Clean and standardize
 
-The script reports MAE, RMSE, R², MAPE and median absolute percentage error. It also reports error by actual-price quantile in `error_by_price_quantile.csv`.
+```bash
+python src/data/clean_cardekho.py
+python src/data/clean_bama.py
+```
 
-## CarDekho model comparison
+Divar requires the raw source CSV and the Bama brand map:
 
-The existing reported CarDekho test-set results are:
+```bash
+python src/data/clean_divar.py
+```
 
-| Model | MAE (INR) | RMSE (INR) | R² |
-|---|---:|---:|---:|
-| Linear Regression | 118,807 | 449,375 | 0.826 |
-| Ridge | 118,733 | 448,666 | 0.827 |
-| Lasso | 118,758 | 447,647 | 0.828 |
-| Decision Tree | 124,127 | 605,181 | 0.685 |
-| Random Forest | 104,583 | 548,402 | 0.742 |
-| Extra Trees | 105,965 | 538,568 | 0.751 |
-| Gradient Boosting | 101,968 | 483,160 | 0.799 |
-| HistGradientBoosting | 101,673 | 506,863 | 0.779 |
-| XGBoost | **99,790** | 497,496 | 0.787 |
-| LightGBM | 101,022 | 500,807 | 0.784 |
+### 3. Prepare CarDekho modeling data
 
-XGBoost has the lowest reported MAE. Gradient Boosting, HistGradientBoosting, LightGBM and XGBoost are relatively close; the previous paired-bootstrap analysis did not establish a statistically clear separation among the leading boosting models. Linear Regression has the highest R² in this table, but its MAE is materially worse.
+```bash
+python src/preprocessing/prepare_cardekho.py
+```
 
-**Divar recommendation:** benchmark XGBoost and LightGBM, and add CatBoost because Divar contains high-cardinality categorical features such as brand, model and location. Do not copy CarDekho's winner without evaluation: the Divar script selects by validation MAE and reports the final score on a later, untouched date window.
+This step performs deterministic feature engineering and creates the train/test split and preprocessing artifacts.
 
-The historical CarDekho table above is a previously reported result, not a result produced by the new standalone `train_cardekho.py` script. The script creates a fresh benchmark from the prepared train/test files and saves its own metrics.
+### 4. Train CarDekho models
 
-## Outputs
+Run all stages:
 
-- `data/interim/<dataset>/`: cleaned and standardized datasets.
-- `data/processed/cardekho/`: train/test split and encoded arrays.
-- `outputs/cardekho/modeling/`: CarDekho benchmark metrics and predictions.
-- `outputs/divar/`: cleaning reports, duplicate audits and outlier reports.
-- `outputs/divar/modeling/`: temporal validation/test metrics, predictions, price-bin errors and wave drift.
+```bash
+python src/models/train_cardekho.py
+```
 
-## Notes
+Or run a single stage:
 
-- `data/raw/divar/final2024.csv` is approximately 99 MB uncompressed. Keep the original file unchanged.
-- The `Cars Database` cleaning script is still a placeholder; the pipeline explicitly skips it until its schema and cleaning logic are implemented.
-- Install packages from `requirements.txt` to enable all three Divar boosting implementations. Optional model imports are skipped with a clear message if a package is unavailable.
+```bash
+python src/models/train_cardekho.py stage1
+python src/models/train_cardekho.py stage2
+python src/models/train_cardekho.py stage3
+python src/models/train_cardekho.py stage4
+```
+
+Stage 1 contains baseline and linear models; Stage 2 adds tree ensembles; Stage 3 adds boosting; Stage 4 tunes Random Forest and Extra Trees.
+
+### 5. Run the notebooks
+
+```bash
+jupyter lab
+```
+
+Open notebooks from the repository root. Notebooks locate the project root by finding the `src/` directory.
+
+## Notebook guide
+
+| Notebook | Purpose |
+|---|---|
+| `01_data_quality/cardekho_pre_split_analysis.ipynb` | CarDekho quality audit, EDA, cleaning decisions and feature exploration |
+| `01_data_quality/bama_cleaning_and_standardization.ipynb` | Bama data audit, cleaning and standardization |
+| `01_data_quality/divar_cleaning_and_standardization.ipynb` | Divar data audit, cleaning and standardization |
+| `02_market_analysis/bama_advanced_statistical_analysis.ipynb` | Bama missingness, distributions, robust outliers, associations, brand/model and geographic comparisons |
+| `02_market_analysis/divar_advanced_statistical_analysis.ipynb` | Divar market analysis, temporal waves and distribution-shift diagnostics |
+| `03_preprocessing/cardekho_split_and_preprocessing.ipynb` | CarDekho train/test split, preprocessing and leakage checks |
+| `04_modeling/cardekho_stage1_baselines.ipynb` | Dummy, Linear Regression, Ridge and Lasso |
+| `04_modeling/cardekho_stage2_tree_models.ipynb` | Decision Tree, Random Forest and Extra Trees |
+| `04_modeling/cardekho_stage3_boosting_and_final_comparison.ipynb` | Boosting, tuned ensembles, model ranking and paired bootstrap comparison |
+
+## Modeling protocol
+
+The CarDekho workflow uses:
+
+- A fixed 80/20 train/test split with `random_state=42` and target-price stratification.
+- Train-only imputation, scaling and one-hot encoding inside scikit-learn pipelines.
+- A `log1p(selling_price)` target transformation, inverse-transformed before reporting price-scale metrics.
+- Cross-validation and hyperparameter search on the training data.
+- A held-out test set for final evaluation.
+- Multiple complementary metrics: MAE, RMSE, R², RMSLE, MAPE and median absolute percentage error.
+
+Full methodological notes and interpretation cautions are documented in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+
+## Current CarDekho results
+
+The following are the metrics recorded in the supplied experiment outputs for the 3,049-row test set. They are included as **previously recorded results**, not as results independently rerun during packaging.
+
+| Model | Test MAE (INR) | Test RMSE (INR) | Test R² | Test RMSLE | Median APE |
+|---|---:|---:|---:|---:|---:|
+| Dummy (Median) | 410,473 | 1,102,276 | -0.044 | 0.685 | 37.2% |
+| Linear Regression | 118,807 | 449,375 | 0.826 | 0.184 | 11.1% |
+| Ridge | 118,733 | 448,666 | 0.827 | 0.184 | 11.1% |
+| Lasso | 118,758 | 447,647 | 0.828 | 0.184 | 11.1% |
+| Decision Tree | 124,127 | 605,181 | 0.685 | 0.190 | 10.9% |
+| Random Forest | 104,583 | 548,402 | 0.742 | 0.169 | 9.9% |
+| Extra Trees | 105,965 | 538,568 | 0.751 | 0.183 | 10.1% |
+| Extra Trees (tuned) | 101,107 | 555,905 | 0.734 | 0.168 | 9.6% |
+| Gradient Boosting | 101,968 | 483,160 | 0.799 | 0.165 | 9.9% |
+| HistGradientBoosting | 101,673 | 506,863 | 0.779 | 0.167 | 9.7% |
+| XGBoost | 99,790 | 497,496 | 0.787 | 0.165 | 9.8% |
+| LightGBM | 101,022 | 500,807 | 0.784 | 0.166 | 9.7% |
+
+XGBoost has the lowest recorded test MAE and the best average rank across the selected metrics. Paired-bootstrap analysis in the experiment notebook reports that the leading boosting models are not cleanly distinguishable from one another on this test sample. A single very expensive test car also has a substantial effect on RMSE and R² for tree-based models.
+
+## Statistical-analysis methods
+
+- Missingness summaries and numeric descriptive statistics.
+- Median Absolute Deviation (MAD) robust outlier flags.
+- Spearman rank correlations and Benjamini-Hochberg FDR correction.
+- Mann-Whitney and Kruskal-Wallis non-parametric tests.
+- Cliff's delta as an effect-size measure.
+- Population Stability Index (PSI) for feature-distribution shift.
+- Brand, model, city, district, age and mileage group summaries.
+
+PSI is a descriptive distribution-shift diagnostic; it does not, by itself, establish concept drift. Divar's nominal 2022-vs-2024 price differences are not inflation-adjusted real-price estimates.
+
+## Reproducibility and limitations
+
+- Random seeds are fixed where applicable (`42`).
+- Preprocessing is fitted within training folds to avoid leakage.
+- Existing output tables and figures are retained as prior artifacts; delete them if you want to force a completely fresh run.
+- The model scripts can use cached stage outputs when requested by notebook code. Remove the corresponding `outputs/cardekho/modeling/stage*/` folders to force retraining.
+- Hyperparameter searches are finite and relatively small; they do not guarantee global optimality.
+- No Iranian-market model training or cross-market transfer result is claimed yet.
+- The package was structurally assembled and syntax-checked; model training and full notebook execution are intentionally left to the user.
+
+## Tests
+
+Run lightweight helper tests with:
+
+```bash
+pip install pytest
+pytest
+```
+
+## License and data rights
+
+No license is declared in this repository snapshot. Before publishing, choose a license for your original code and verify that each source dataset may legally be redistributed. Dataset ownership and redistribution rights may differ from the code license.

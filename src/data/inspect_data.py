@@ -8,7 +8,7 @@ from load_data import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATASETS = ["cardekho", "bama", "divar", "cars_db"]
+DEFAULT_DATASETS = ["cardekho", "bama", "divar"]
 EXPECTED = {
     "cardekho": EXPECTED_COLUMNS,
     "bama": BAMA_EXPECTED_COLUMNS,

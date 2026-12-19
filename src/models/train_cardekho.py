@@ -1,163 +1,145 @@
 from pathlib import Path
 import json
 import sys
-import time
-import warnings
 
-import joblib
 import numpy as np
 import pandas as pd
-from sklearn.compose import TransformedTargetRegressor
-from sklearn.ensemble import (
-    ExtraTreesRegressor,
-    GradientBoostingRegressor,
-    HistGradientBoostingRegressor,
-    RandomForestRegressor,
-)
-from sklearn.linear_model import Lasso, LinearRegression, Ridge
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.pipeline import Pipeline
-from sklearn.tree import DecisionTreeRegressor
 
-warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src" / "preprocessing"))
-from preprocessing import build_preprocessor, make_xy
+for module_dir in [ROOT / "src" / "preprocessing", ROOT / "src" / "models"]:
+    if str(module_dir) not in sys.path:
+        sys.path.insert(0, str(module_dir))
 
-PROCESSED = ROOT / "data" / "processed" / "cardekho"
+from preprocessing import load_split, make_xy
+from models import get_models, STAGES
+from evaluate import evaluate_model
+
 OUTPUT = ROOT / "outputs" / "cardekho" / "modeling"
-OUTPUT.mkdir(parents=True, exist_ok=True)
-RANDOM_STATE = 42
 
-def make_models():
-    models = {
-        "Linear Regression": LinearRegression(),
-        "Ridge": Ridge(alpha=1.0),
-        "Lasso": Lasso(alpha=0.001, max_iter=50000),
-        "Decision Tree": DecisionTreeRegressor(
-            max_depth=14, min_samples_leaf=5, random_state=RANDOM_STATE
-        ),
-        "Random Forest": RandomForestRegressor(
-            n_estimators=300, min_samples_leaf=2, max_features=1.0,
-            n_jobs=-1, random_state=RANDOM_STATE
-        ),
-        "Extra Trees": ExtraTreesRegressor(
-            n_estimators=300, min_samples_leaf=2, max_features=1.0,
-            n_jobs=-1, random_state=RANDOM_STATE
-        ),
-        "Gradient Boosting": GradientBoostingRegressor(
-            n_estimators=250, learning_rate=0.05, max_depth=2,
-            min_samples_leaf=5, loss="huber", random_state=RANDOM_STATE
-        ),
-        "HistGradientBoosting": HistGradientBoostingRegressor(
-            max_iter=300, learning_rate=0.06, max_leaf_nodes=31,
-            l2_regularization=1.0, random_state=RANDOM_STATE
-        ),
-    }
-    try:
-        from xgboost import XGBRegressor
-        models["XGBoost"] = XGBRegressor(
-            n_estimators=500, max_depth=7, learning_rate=0.04,
-            subsample=0.85, colsample_bytree=0.85,
-            objective="reg:squarederror", tree_method="hist",
-            n_jobs=-1, random_state=RANDOM_STATE
-        )
-    except ImportError:
-        print("XGBoost unavailable; skipping it.")
-    try:
-        from lightgbm import LGBMRegressor
-        models["LightGBM"] = LGBMRegressor(
-            n_estimators=500, learning_rate=0.04, num_leaves=31,
-            subsample=0.85, colsample_bytree=0.85,
-            verbosity=-1, n_jobs=-1, random_state=RANDOM_STATE
-        )
-    except ImportError:
-        print("LightGBM unavailable; skipping it.")
-    return models
+def slugify(name):
+    return "".join(character.lower() if character.isalnum() else "_" for character in name).strip("_")
 
-def score(y_true, prediction):
-    prediction = np.maximum(np.asarray(prediction, dtype=float), 0)
-    y_true = np.asarray(y_true, dtype=float)
-    return {
-        "mae": float(mean_absolute_error(y_true, prediction)),
-        "rmse": float(np.sqrt(mean_squared_error(y_true, prediction))),
-        "r2": float(r2_score(y_true, prediction)),
-        "rmsle": float(np.sqrt(np.mean(
-            (np.log1p(y_true) - np.log1p(prediction)) ** 2
-        ))),
-        "mape_pct": float(np.mean(
-            np.abs(y_true - prediction) / np.maximum(y_true, 1)
-        ) * 100),
-        "median_ape_pct": float(np.median(
-            np.abs(y_true - prediction) / np.maximum(y_true, 1)
-        ) * 100),
-    }
+def stage_dir(stage):
+    path = OUTPUT / stage
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
-def main():
-    train_path = PROCESSED / "train.csv"
-    test_path = PROCESSED / "test.csv"
-    if not train_path.exists() or not test_path.exists():
-        raise FileNotFoundError(
-            "Run src/preprocessing/prepare_cardekho.py before training."
-        )
+def stage_is_cached(stage):
+    folder = OUTPUT / stage
+    required = ["metrics.csv", "cv_folds.csv", "test_predictions.csv"]
+    return all((folder / name).exists() for name in required)
 
-    train = pd.read_csv(train_path)
-    test = pd.read_csv(test_path)
+def tree_impurity_importance(name, fitted, feature_names):
+    estimator = fitted
+    if hasattr(estimator, "best_estimator_"):
+        estimator = estimator.best_estimator_
+    pipeline = estimator.regressor_
+    model = pipeline.named_steps["model"]
+    if not hasattr(model, "feature_importances_"):
+        return None
+    names = pipeline.named_steps["preprocessor"].get_feature_names_out()
+    return pd.DataFrame({
+        "model": name,
+        "feature": names,
+        "importance": model.feature_importances_,
+    })
+
+def run_stage(stage, use_cache=False, verbose=True):
+    if use_cache and stage_is_cached(stage):
+        return load_stage_results(stage)
+
+    train, test = load_split()
     X_train, y_train = make_xy(train)
     X_test, y_test = make_xy(test)
 
-    rows, prediction_columns = [], {"y_true": y_test.to_numpy()}
-    best_name, best_mae, best_model = None, float("inf"), None
+    rows, folds, importances, impurity = [], [], [], []
+    predictions = pd.DataFrame({
+        "source_row_id": test["source_row_id"],
+        "y_true": y_test.to_numpy(),
+    })
+    train_predictions = pd.DataFrame({
+        "source_row_id": train["source_row_id"],
+        "y_true": y_train.to_numpy(),
+    })
+    best_params = {}
+    folder = stage_dir(stage)
 
-    for name, estimator in make_models().items():
-        print(f"Fitting {name}...")
-        pipeline = Pipeline([
-            ("preprocessor", build_preprocessor()),
-            ("model", estimator),
-        ])
-        model = TransformedTargetRegressor(
-            regressor=pipeline,
-            func=np.log1p,
-            inverse_func=np.expm1,
-            check_inverse=False,
-        )
-        started = time.perf_counter()
-        model.fit(X_train, y_train)
-        fit_seconds = time.perf_counter() - started
-        prediction = np.maximum(model.predict(X_test), 0)
-        metrics = score(y_test, prediction)
-        rows.append({
-            "model": name,
-            "fit_seconds": round(fit_seconds, 2),
-            **metrics,
-        })
-        prediction_columns[name] = prediction
-        if metrics["mae"] < best_mae:
-            best_name, best_mae, best_model = name, metrics["mae"], model
+    for name, spec in get_models(stage).items():
+        if verbose:
+            print(f"[{stage}] training {name}", flush=True)
+        result = evaluate_model(name, spec, X_train, y_train, X_test, y_test)
+        rows.append(result["row"])
+        folds.append(result["folds"])
+        predictions[name] = result["test_pred"]
+        train_predictions[name] = result["train_pred"]
+        if result["importance"] is not None:
+            importances.append(result["importance"])
+        if result["best_params"]:
+            best_params[name] = result["best_params"]
+        if result["search_results"] is not None:
+            result["search_results"].to_csv(folder / f"tuning_{slugify(name)}.csv", index=False)
+        tree_scores = tree_impurity_importance(name, result["fitted"], X_train.columns)
+        if tree_scores is not None:
+            impurity.append(tree_scores)
+        if verbose:
+            row = result["row"]
+            print(
+                f"    test MAE={row['test_mae']:.0f} RMSE={row['test_rmse']:.0f} "
+                f"R2={row['test_r2']:.4f} RMSLE={row['test_rmsle']:.4f} "
+                f"fit={row['fit_seconds']:.1f}s",
+                flush=True,
+            )
 
-    metrics = pd.DataFrame(rows).sort_values("mae").reset_index(drop=True)
-    metrics.to_csv(OUTPUT / "metrics.csv", index=False)
-    pd.DataFrame(prediction_columns).to_csv(
-        OUTPUT / "test_predictions.csv", index=False
+    metrics = pd.DataFrame(rows)
+    metrics.insert(0, "stage", stage)
+    metrics.to_csv(folder / "metrics.csv", index=False)
+    pd.concat(folds, ignore_index=True).to_csv(folder / "cv_folds.csv", index=False)
+    predictions.to_csv(folder / "test_predictions.csv", index=False)
+    train_predictions.to_csv(folder / "train_predictions.csv", index=False)
+    if importances:
+        pd.concat(importances, ignore_index=True).to_csv(folder / "permutation_importance.csv", index=False)
+    if impurity:
+        pd.concat(impurity, ignore_index=True).to_csv(folder / "impurity_importance.csv", index=False)
+    (folder / "best_params.json").write_text(
+        json.dumps(best_params, indent=4, ensure_ascii=False, default=str), encoding="utf-8"
     )
-    if best_model is not None:
-        joblib.dump(best_model, OUTPUT / "best_model.joblib")
-    summary = {
-        "best_model_by_test_mae": best_name,
-        "best_test_mae": best_mae,
-        "n_train": int(len(train)),
-        "n_test": int(len(test)),
-        "target_transform": "log1p; predictions inverse-transformed with expm1",
-        "selection_note": (
-            "The supplied test set is used for reporting and model ranking. "
-            "For a final unbiased estimate, use a separate validation set for model selection."
-        ),
+    return load_stage_results(stage)
+
+def load_stage_results(stage):
+    folder = OUTPUT / stage
+    results = {
+        "metrics": pd.read_csv(folder / "metrics.csv"),
+        "cv_folds": pd.read_csv(folder / "cv_folds.csv"),
+        "test_predictions": pd.read_csv(folder / "test_predictions.csv"),
+        "train_predictions": pd.read_csv(folder / "train_predictions.csv"),
+        "best_params": json.loads((folder / "best_params.json").read_text(encoding="utf-8")),
+        "tuning": {},
     }
-    (OUTPUT / "training_report.json").write_text(
-        json.dumps(summary, indent=4), encoding="utf-8"
-    )
-    print(metrics.to_string(index=False))
-    print(json.dumps(summary, indent=4))
+    for optional in ["permutation_importance", "impurity_importance"]:
+        path = folder / f"{optional}.csv"
+        results[optional] = pd.read_csv(path) if path.exists() else None
+    for path in folder.glob("tuning_*.csv"):
+        results["tuning"][path.stem.replace("tuning_", "")] = pd.read_csv(path)
+    return results
+
+def combine_stages(stages=tuple(STAGES)):
+    frames = [
+        pd.read_csv(OUTPUT / stage / "metrics.csv")
+        for stage in stages if (OUTPUT / stage / "metrics.csv").exists()
+    ]
+    combined = pd.concat(frames, ignore_index=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    combined.to_csv(OUTPUT / "all_models_metrics.csv", index=False)
+    return combined
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    requested = argv if argv else list(STAGES)
+    for stage in requested:
+        run_stage(stage, use_cache=not argv)
+    combined = combine_stages()
+    columns = ["model", "test_mae", "test_rmse", "test_r2", "test_rmsle", "cv_rmsle_mean"]
+    print(combined[columns].round(4).to_string(index=False))
 
 if __name__ == "__main__":
     main()

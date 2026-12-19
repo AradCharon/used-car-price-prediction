@@ -21,8 +21,7 @@ TEXT_COLUMNS = [
 ]
 NUMERIC_COLUMNS = ["year", "mileage_km", "price", "engine_liter"]
 
-REFERENCE_DATE = pd.Timestamp("2026-12-31")
-REFERENCE_YEAR = REFERENCE_DATE.year
+REFERENCE_YEAR = 2026
 JALALI_OFFSET = 621
 JALALI_MAX_YEAR = 1500
 GREGORIAN_MIN_YEAR = 1900
@@ -120,31 +119,14 @@ def flag_price_outliers(data):
     return data
 
 def build_exclusion_reason(data):
-    conditions = [
-        ("implausible_price", data["price_below_floor"]),
-        ("installment_price", data["price_type"] == "Installment"),
-        ("negotiable_price", data["price_type"] == "Negotiable"),
-        ("voucher_or_presale", data["listing_kind"] != "car"),
-        ("invalid_year", data["year_gregorian"].isna()),
-        ("missing_price", data["price_toman"].isna()),
-    ]
     reason = pd.Series("", index=data.index, dtype="object")
-    for label, mask in conditions:
-        mask = mask.fillna(False).astype(bool)
-        current = reason.loc[mask]
-        reason.loc[mask] = current.where(current.eq(""), current + "|") + label
+    reason[data["price_below_floor"]] = "implausible_price"
+    reason[data["price_type"] == "Installment"] = "installment_price"
+    reason[data["price_type"] == "Negotiable"] = "negotiable_price"
+    reason[data["listing_kind"] != "car"] = "voucher_or_presale"
+    reason[data["year_gregorian"].isna() & (reason == "")] = "invalid_year"
+    reason[data["price_toman"].isna() & (reason == "")] = "missing_price"
     return reason
-
-
-def count_exclusion_reasons(series):
-    counts = {}
-    for value in series.fillna(""):
-        if not value:
-            counts["eligible"] = counts.get("eligible", 0) + 1
-            continue
-        for reason in str(value).split("|"):
-            counts[reason] = counts.get(reason, 0) + 1
-    return counts
 
 def clean_data(df):
     data = df.copy()
@@ -257,7 +239,7 @@ def clean_data(df):
         "engine_invalid_set_to_missing": int(invalid_engine.sum()),
         "engine_missing_after_cleaning": int(data["engine_liter"].isna().sum()),
         "unmapped_categories": unmapped,
-        "exclusion_reason_counts": count_exclusion_reasons(data["exclusion_reason"]),
+        "exclusion_reason_counts": data["exclusion_reason"].replace("", "eligible").value_counts().to_dict(),
         "rows_modeling_eligible": int(data["is_modeling_eligible"].sum()),
         "missing_cells_after_cleaning": int(data.isna().sum().sum()),
     }
