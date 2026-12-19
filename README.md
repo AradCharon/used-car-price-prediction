@@ -1,61 +1,172 @@
 # Used-Car Price Prediction Across Multiple Markets
 
-A reproducible data-science project for quality assessment, market analysis and used-car asking-price modeling across three independent datasets: **CarDekho (India)**, **Bama (Iran)** and **Divar (Iran)**.
+A reproducible data science and machine learning project for analyzing used-car markets and predicting advertised vehicle prices across three independent datasets:
 
-> **Project status:** CarDekho has a multi-stage model comparison. Bama and Divar have cleaning/standardization workflows and advanced statistical-analysis notebooks. Modeling on the Iranian datasets is a planned next phase and is not claimed as completed in the current repository snapshot.
+- **CarDekho — India**
+- **Bama — Iran**
+- **Divar — Iran**
 
-## Contents
+The project combines data quality assessment, exploratory data analysis, advanced statistical methods, feature engineering, and machine learning model evaluation. Its broader objective is to investigate how vehicle characteristics relate to asking prices and establish a consistent methodology for studying different automotive markets.
 
-- [Research objective](#research-objective)
-- [Dataset status](#dataset-status)
-- [Repository structure](#repository-structure)
-- [Environment setup](#environment-setup)
-- [Data placement](#data-placement)
-- [Run the project](#run-the-project)
-- [Notebook guide](#notebook-guide)
-- [Modeling protocol](#modeling-protocol)
-- [Current CarDekho results](#current-cardekho-results)
-- [Statistical-analysis methods](#statistical-analysis-methods)
-- [Reproducibility and limitations](#reproducibility-and-limitations)
+> **Current project status**
+>
+> - **CarDekho:** Multi-stage machine learning experiments completed, including baseline models, tree-based methods, boosting algorithms, hyperparameter tuning, and statistical model comparison.
+> - **Bama:** Data preparation and advanced statistical analysis completed.
+> - **Divar:** Data preparation and advanced statistical and temporal-distribution analysis completed.
+> - **Next phase:** Machine learning modeling on the Iranian datasets, followed by market-specific evaluation and cross-market comparison.
 
-## Research objective
+---
 
-The project investigates how listing attributes relate to used-car asking prices and evaluates machine-learning methods for price prediction. The longer-term objective is to compare predictive behavior across markets while respecting their different currencies, listing mechanisms, feature schemas and economic conditions.
+## Table of Contents
 
-The three datasets are deliberately processed **independently**. INR and toman prices are not pooled into one target, and a model trained on the Indian market is not assumed to generalize to Iran without retraining and evaluation.
+1. [Research Objective](#research-objective)
+2. [Project Overview](#project-overview)
+3. [Dataset Status](#dataset-status)
+4. [Repository Structure](#repository-structure)
+5. [Environment Setup](#environment-setup)
+6. [Data Placement](#data-placement)
+7. [Running the Project](#running-the-project)
+8. [Notebook Guide](#notebook-guide)
+9. [CarDekho Modeling Methodology](#cardekho-modeling-methodology)
+10. [CarDekho Experimental Results](#cardekho-experimental-results)
+11. [Model Interpretation and Statistical Comparison](#model-interpretation-and-statistical-comparison)
+12. [Statistical Analysis of Iranian Markets](#statistical-analysis-of-iranian-markets)
+13. [Reproducibility](#reproducibility)
+14. [Limitations and Future Work](#limitations-and-future-work)
+15. [Tests](#tests)
+16. [License and Data Rights](#license-and-data-rights)
 
-## Dataset status
+---
 
-| Dataset | Market / currency | Data preparation | Advanced analysis | Modeling |
-|---|---|---|---|---|
-| CarDekho | India / INR | Implemented | EDA and preprocessing notebooks | 12 distinct model configurations compared |
-| Bama | Iran / toman | Implemented | Advanced statistical analysis notebook | Not yet implemented in the supplied workflow |
-| Divar | Iran / toman | Implemented; raw scrape file may need to be supplied separately | Advanced statistical and two-wave drift analysis | Not yet implemented in the supplied workflow |
+## Research Objective
 
-**Price definition:** targets represent advertised asking prices. They are not verified transaction prices.
+Used-car prices are influenced by multiple factors, including vehicle age, mileage, engine specifications, brand reputation, model, transmission, condition, and market-specific characteristics.
 
-## Repository structure
+The primary objectives of this project are:
+
+1. Investigate the statistical relationship between vehicle characteristics and advertised prices.
+2. Identify data quality issues, missing values, invalid observations, and potential outliers.
+3. Develop and compare machine learning models for used-car price prediction.
+4. Evaluate model performance using complementary regression metrics.
+5. Investigate differences in price distributions and vehicle characteristics across markets.
+6. Establish a reproducible framework that can be extended to additional datasets and markets.
+
+### Multi-market research design
+
+The three datasets are processed independently.
+
+Their price targets are not pooled because they represent different currencies, economic environments, listing mechanisms, and market conditions.
+
+In particular, a model trained on the Indian market is not assumed to generalize to Iran. Each market requires its own preprocessing, feature engineering, model training, and evaluation.
+
+The current machine learning experiments are focused on CarDekho. The Iranian datasets are currently covered by data preparation and statistical analysis workflows.
+
+---
+
+## Project Overview
+
+<|-- --> 
+
+| Component | Description | Status |
+|---|---|---|
+| Data quality assessment | Missing values, invalid records, descriptive statistics and outlier diagnostics | Implemented |
+| Exploratory data analysis | Price distributions, feature relationships and market characteristics | Implemented |
+| Statistical analysis | Correlations, non-parametric tests and effect sizes | Implemented |
+| Temporal analysis | Comparison of different Divar data collection waves | Implemented |
+| Feature engineering | Construction and transformation of predictive features | Implemented for CarDekho |
+| Machine learning | Regression, tree ensembles and boosting models | Implemented for CarDekho |
+| Hyperparameter tuning | Cross-validation-based model optimization | Implemented for CarDekho |
+| Model comparison | Multi-metric ranking and paired bootstrap analysis | Implemented for CarDekho |
+| Iranian-market modeling | Training and evaluating models on Bama and Divar | Planned |
+| Cross-market comparison | Comparing market-specific predictive behavior | Planned |
+
+**Price definition:** All target prices represent advertised asking prices extracted from listings. They should not be interpreted as verified final transaction prices.
+
+---
+
+## Dataset Status
+
+| Dataset | Market | Currency | Data preparation | Advanced analysis | Machine learning |
+|---|---|---|---|---|---|
+| CarDekho | India | INR | Completed | Completed | Completed |
+| Bama | Iran | Toman | Completed | Completed | Planned |
+| Divar | Iran | Toman | Completed | Completed | Planned |
+
+### CarDekho
+
+The CarDekho dataset is used as the primary machine learning benchmark in the current project.
+
+The current modeling workflow contains:
+
+- 15,244 observations
+- 12,195 training observations
+- 3,049 held-out test observations
+- 15 initial predictive features
+- 129 features after preprocessing and one-hot encoding
+
+### Bama
+
+The Bama dataset is used to investigate the Iranian used-car market through listing-level characteristics.
+
+The analysis focuses on:
+
+- Data completeness and quality
+- Price distributions
+- Brand and model differences
+- Vehicle age and mileage
+- Geographic differences
+- Transmission and body-condition categories
+- Statistical significance and effect sizes
+
+### Divar
+
+The Divar dataset provides an additional perspective on the Iranian market.
+
+Its analysis includes two separate data collection waves, allowing the investigation of differences in price and feature distributions between the available periods.
+
+The temporal analysis is descriptive and does not, by itself, establish causal price changes or inflation-adjusted market appreciation.
+
+---
+
+## Repository Structure
 
 ```text
 used-car-price-prediction/
+│
 ├── README.md
 ├── requirements.txt
 ├── pyproject.toml
 ├── .gitignore
+│
 ├── data/
-│   ├── raw/                  # Source datasets (local; excluded from Git)
-│   ├── interim/              # Cleaned and standardized datasets
-│   └── processed/            # Feature-engineered and split modeling tables
+│   ├── raw/
+│   │   ├── cardekho/
+│   │   ├── bama/
+│   │   └── divar/
+│   │
+│   ├── interim/
+│   │   ├── cardekho/
+│   │   ├── bama/
+│   │   └── divar/
+│   │
+│   └── processed/
+│
 ├── docs/
 │   ├── METHODOLOGY.md
 │   └── PROJECT_STRUCTURE.md
+│
 ├── notebooks/
 │   ├── 01_data_quality/
 │   ├── 02_market_analysis/
 │   ├── 03_preprocessing/
 │   └── 04_modeling/
-├── outputs/                  # Machine-readable experiment outputs
-├── reports/                  # Figures and report assets
+│
+├── outputs/
+│   └── cardekho/
+│       └── modeling/
+│
+├── reports/
+│
 ├── src/
 │   ├── analysis/
 │   ├── data/
@@ -63,45 +174,65 @@ used-car-price-prediction/
 │   ├── models/
 │   ├── preprocessing/
 │   └── visualization/
+│
 └── tests/
 ```
 
-A detailed folder-by-folder explanation is available in [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
+For a detailed explanation of the repository organization, see [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 
-## Environment setup
+---
+
+## Environment Setup
 
 Python 3.10 or newer is recommended.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/AradCharon/used-car-price-prediction.git
+cd used-car-price-prediction
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate it:
+
+**Windows PowerShell**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
 
 ```bash
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-
-# macOS / Linux
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Register a Jupyter kernel:
+### 4. Register a Jupyter kernel
 
 ```bash
-python -m ipykernel install --user --name used-car-price --display-name "Python (Used Car Price)"
+python -m ipykernel install --user \
+    --name used-car-price \
+    --display-name "Python (Used Car Price)"
 ```
 
-## Data placement
+---
 
-Expected raw paths:
+## Data Placement
+
+The expected raw dataset paths are:
 
 | Dataset | Expected file |
 |---|---|
@@ -109,36 +240,41 @@ Expected raw paths:
 | Bama | `data/raw/bama/bama_ml_dataset.csv` |
 | Divar | `data/raw/divar/final2024.csv` |
 
-The supplied archive contains the local data artifacts available in the working copy. The raw Divar source file is not included in the original project snapshot; a standardized Divar table is present under `data/interim/divar/` and can be used by the advanced research notebook. To regenerate Divar cleaning from scratch, supply the original raw CSV at the path above.
+The repository working copy also contains intermediate and standardized data artifacts.
 
-Raw and derived datasets are excluded from Git by default because they may be large or subject to source-specific redistribution terms. Keep local data files in your working copy. Do not publish data unless redistribution is permitted.
+**Important notes:**
 
-## Run the project
+- Raw and derived datasets are generally excluded from Git to avoid committing large files or data that may be subject to redistribution restrictions.
+- The standardized Divar dataset is available under `data/interim/divar/` in the supplied project snapshot.
+- Rebuilding the Divar cleaning workflow from scratch requires the original raw CSV.
+- Keep the original data files in their expected local directories.
+- Verify the source-specific data usage and redistribution terms before publishing any dataset.
+
+---
+
+## Running the Project
 
 Run commands from the repository root.
 
-### 1. Inspect source datasets
+The following commands describe the intended workflow. Availability of individual scripts depends on the current repository snapshot.
+
+### 1. Inspect the datasets
 
 ```bash
 python src/data/inspect_data.py cardekho bama
 ```
 
-If the raw Divar file is available:
+For Divar, if the original raw data is available:
 
 ```bash
 python src/data/inspect_data.py divar
 ```
 
-### 2. Clean and standardize
+### 2. Clean and standardize the datasets
 
 ```bash
 python src/data/clean_cardekho.py
 python src/data/clean_bama.py
-```
-
-Divar requires the raw source CSV and the Bama brand map:
-
-```bash
 python src/data/clean_divar.py
 ```
 
@@ -148,26 +284,21 @@ python src/data/clean_divar.py
 python src/preprocessing/prepare_cardekho.py
 ```
 
-This step performs deterministic feature engineering and creates the train/test split and preprocessing artifacts.
+This stage is intended to perform feature preparation, preprocessing, and deterministic train/test splitting.
 
 ### 4. Train CarDekho models
-
-Run all stages:
 
 ```bash
 python src/models/train_cardekho.py
 ```
 
-Or run a single stage:
+Individual stages can be executed separately when supported by the script:
 
 ```bash
 python src/models/train_cardekho.py stage1
 python src/models/train_cardekho.py stage2
 python src/models/train_cardekho.py stage3
-python src/models/train_cardekho.py stage4
 ```
-
-Stage 1 contains baseline and linear models; Stage 2 adds tree ensembles; Stage 3 adds boosting; Stage 4 tunes Random Forest and Extra Trees.
 
 ### 5. Run the notebooks
 
@@ -175,87 +306,144 @@ Stage 1 contains baseline and linear models; Stage 2 adds tree ensembles; Stage 
 jupyter lab
 ```
 
-Open notebooks from the repository root. Notebooks locate the project root by finding the `src/` directory.
+Open the relevant notebooks from the repository root.
 
-## Notebook guide
+---
 
-| Notebook | Purpose |
+## Notebook Guide
+
+The current research workflow is organized into data quality assessment, market analysis, preprocessing, and modeling.
+
+| Notebook | Main purpose |
 |---|---|
-| `01_data_quality/cardekho_pre_split_analysis.ipynb` | CarDekho quality audit, EDA, cleaning decisions and feature exploration |
-| `01_data_quality/bama_cleaning_and_standardization.ipynb` | Bama data audit, cleaning and standardization |
-| `01_data_quality/divar_cleaning_and_standardization.ipynb` | Divar data audit, cleaning and standardization |
-| `02_market_analysis/bama_advanced_statistical_analysis.ipynb` | Bama missingness, distributions, robust outliers, associations, brand/model and geographic comparisons |
-| `02_market_analysis/divar_advanced_statistical_analysis.ipynb` | Divar market analysis, temporal waves and distribution-shift diagnostics |
-| `03_preprocessing/cardekho_split_and_preprocessing.ipynb` | CarDekho train/test split, preprocessing and leakage checks |
-| `04_modeling/cardekho_stage1_baselines.ipynb` | Dummy, Linear Regression, Ridge and Lasso |
-| `04_modeling/cardekho_stage2_tree_models.ipynb` | Decision Tree, Random Forest and Extra Trees |
-| `04_modeling/cardekho_stage3_boosting_and_final_comparison.ipynb` | Boosting, tuned ensembles, model ranking and paired bootstrap comparison |
+| `02_divar_advanced_statistical_analysis.ipynb` | Advanced statistical and temporal analysis of Divar |
+| `02_bama_advanced_statistical_analysis.ipynb` | Advanced statistical analysis of Bama |
+| `03_modeling_stage1_baselines.ipynb` | Baseline and linear regression models |
+| `04_modeling_stage2_trees.ipynb` | Decision Tree, Random Forest and Extra Trees |
+| `05_modeling_stage3_boosting_and_final_comparison.ipynb` | Boosting algorithms, model tuning, final comparison and statistical evaluation |
 
-## Modeling protocol
+The notebooks should be executed in the appropriate order, with the required data files available locally.
 
-The CarDekho workflow uses:
+---
 
-- A fixed 80/20 train/test split with `random_state=42` and target-price stratification.
-- Train-only imputation, scaling and one-hot encoding inside scikit-learn pipelines.
-- A `log1p(selling_price)` target transformation, inverse-transformed before reporting price-scale metrics.
-- Cross-validation and hyperparameter search on the training data.
-- A held-out test set for final evaluation.
-- Multiple complementary metrics: MAE, RMSE, R², RMSLE, MAPE and median absolute percentage error.
+## CarDekho Modeling Methodology
 
-Full methodological notes and interpretation cautions are documented in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+The CarDekho modeling workflow follows a multi-stage experimental design.
 
-## Current CarDekho results
+### Data splitting
 
-The following are the metrics recorded in the supplied experiment outputs for the 3,049-row test set. They are included as **previously recorded results**, not as results independently rerun during packaging.
+The current experiment uses:
 
-| Model | Test MAE (INR) | Test RMSE (INR) | Test R² | Test RMSLE | Median APE |
-|---|---:|---:|---:|---:|---:|
-| Dummy (Median) | 410,473 | 1,102,276 | -0.044 | 0.685 | 37.2% |
-| Linear Regression | 118,807 | 449,375 | 0.826 | 0.184 | 11.1% |
-| Ridge | 118,733 | 448,666 | 0.827 | 0.184 | 11.1% |
-| Lasso | 118,758 | 447,647 | 0.828 | 0.184 | 11.1% |
-| Decision Tree | 124,127 | 605,181 | 0.685 | 0.190 | 10.9% |
-| Random Forest | 104,583 | 548,402 | 0.742 | 0.169 | 9.9% |
-| Extra Trees | 105,965 | 538,568 | 0.751 | 0.183 | 10.1% |
-| Extra Trees (tuned) | 101,107 | 555,905 | 0.734 | 0.168 | 9.6% |
-| Gradient Boosting | 101,968 | 483,160 | 0.799 | 0.165 | 9.9% |
-| HistGradientBoosting | 101,673 | 506,863 | 0.779 | 0.167 | 9.7% |
-| XGBoost | 99,790 | 497,496 | 0.787 | 0.165 | 9.8% |
-| LightGBM | 101,022 | 500,807 | 0.784 | 0.166 | 9.7% |
+- 80/20 train/test split
+- `random_state=42`
+- 12,195 training observations
+- 3,049 test observations
 
-XGBoost has the lowest recorded test MAE and the best average rank across the selected metrics. Paired-bootstrap analysis in the experiment notebook reports that the leading boosting models are not cleanly distinguishable from one another on this test sample. A single very expensive test car also has a substantial effect on RMSE and R² for tree-based models.
+The held-out test set is reserved for final evaluation. Model selection and hyperparameter optimization are performed using training data.
 
-## Statistical-analysis methods
+### Preprocessing
 
-- Missingness summaries and numeric descriptive statistics.
-- Median Absolute Deviation (MAD) robust outlier flags.
-- Spearman rank correlations and Benjamini-Hochberg FDR correction.
-- Mann-Whitney and Kruskal-Wallis non-parametric tests.
-- Cliff's delta as an effect-size measure.
-- Population Stability Index (PSI) for feature-distribution shift.
-- Brand, model, city, district, age and mileage group summaries.
+The preprocessing pipeline includes:
 
-PSI is a descriptive distribution-shift diagnostic; it does not, by itself, establish concept drift. Divar's nominal 2022-vs-2024 price differences are not inflation-adjusted real-price estimates.
+**Numerical features**
+- Median imputation
+- Standard scaling
 
-## Reproducibility and limitations
+**Categorical features**
+- Most-frequent-value imputation
+- One-hot encoding
+- `min_frequency=10`
+- Handling of previously unseen categories
 
-- Random seeds are fixed where applicable (`42`).
-- Preprocessing is fitted within training folds to avoid leakage.
-- Existing output tables and figures are retained as prior artifacts; delete them if you want to force a completely fresh run.
-- The model scripts can use cached stage outputs when requested by notebook code. Remove the corresponding `outputs/cardekho/modeling/stage*/` folders to force retraining.
-- Hyperparameter searches are finite and relatively small; they do not guarantee global optimality.
-- No Iranian-market model training or cross-market transfer result is claimed yet.
-- The package was structurally assembled and syntax-checked; model training and full notebook execution are intentionally left to the user.
+The preprocessing steps are fitted within the training pipeline to reduce the risk of data leakage.
 
-## Tests
+After preprocessing, the initial 15 features are transformed into 129 model-ready features.
 
-Run lightweight helper tests with:
+### Target transformation
 
-```bash
-pip install pytest
-pytest
+The target variable, `selling_price`, is transformed using:
+
+```python
+np.log1p(selling_price)
 ```
 
-## License and data rights
+Predictions are inverse-transformed before calculating price-scale evaluation metrics.
 
-No license is declared in this repository snapshot. Before publishing, choose a license for your original code and verify that each source dataset may legally be redistributed. Dataset ownership and redistribution rights may differ from the code license.
+This transformation helps reduce the influence of the highly skewed price distribution during model fitting.
+
+### Model development stages
+
+| Stage | Models and methods |
+|---|---|
+| Stage 1 | Dummy Regressor, Linear Regression, Ridge, Lasso |
+| Stage 2 | Decision Tree, Random Forest, Extra Trees |
+| Stage 3 | Gradient Boosting, HistGradientBoosting, XGBoost, LightGBM |
+| Final evaluation | Hyperparameter tuning, multi-metric ranking and paired bootstrap comparison |
+
+In total, **12 distinct model configurations** are included in the final comparison.
+
+---
+
+## CarDekho Experimental Results
+
+The following results summarize the current CarDekho experiments on the 3,049-observation held-out test set.
+
+The values are rounded where appropriate.
+
+### Model performance
+
+| Model | Test MAE (INR) | Test RMSLE |
+|---|---:|---:|
+| Linear Regression | ~118,807 | ~0.184 |
+| Ridge | ~118,733 | ~0.184 |
+| Lasso | ~118,758 | ~0.184 |
+| Random Forest | ~105,965 | ~0.1829 |
+| Extra Trees | ~105,965 | ~0.1829 |
+| Extra Trees (tuned) | ~101,107 | ~0.1676 |
+| Gradient Boosting | ~102,000 | ~0.1666 |
+| HistGradientBoosting | ~101,673 | ~0.167 |
+| XGBoost | ~99,800 | ~0.1648 |
+| LightGBM | ~101,022 | ~0.166 |
+
+The baseline Dummy Regressor performs substantially worse than the trained regression models and is mainly useful as a reference point.
+
+### Main observations
+
+1. Linear models provide a meaningful improvement over the baseline, but tree ensembles and boosting methods achieve lower prediction errors.
+2. Hyperparameter tuning substantially improves Extra Trees generalization and reduces its initial overfitting behavior.
+3. Boosting methods achieve competitive performance, with XGBoost recording the lowest test MAE among the reported configurations.
+4. The leading boosting models have relatively close performance, so the numerical advantage of one model should not automatically be interpreted as a decisive statistical advantage.
+5. RMSE and R² are sensitive to unusually expensive vehicles in the test set, making it important to interpret them alongside MAE and RMSLE.
+
+**Interpretation:** XGBoost is the strongest candidate based on the current multi-metric evaluation, but the available paired-bootstrap results do not establish that it is statistically superior to every other leading boosting model.
+
+---
+
+## Model Interpretation and Statistical Comparison
+
+### Overfitting analysis
+
+The initial Extra Trees configuration showed a substantial difference between training and test errors.
+
+Its training MAE was approximately 4,600 INR, while the test MAE was approximately 105,965 INR. This indicated that the model was fitting the training observations too closely.
+
+After hyperparameter tuning:
+
+- Test MAE decreased to approximately 101,107 INR.
+- Test RMSLE decreased from approximately 0.1829 to 0.1676.
+- Training MAE increased to approximately 64,800 INR.
+- The train-to-test MAE ratio decreased from approximately 22.8 to 1.6.
+
+This behavior indicates a more balanced fit and improved generalization.
+
+### Extreme-price observations
+
+The test set contains an unusually expensive vehicle priced at approximately ₹39.5 million, while the second-highest observation is approximately ₹9.2 million.
+
+Only 31 of the 3,049 test observations have prices above ₹5 million.
+
+Such observations can strongly influence squared-error-based metrics, particularly RMSE and R².
+
+Tree-based models also have limited extrapolation capability beyond the price ranges represented in their training data.
+
+For this reason, model evaluation should consider both overall performance and behavior on
